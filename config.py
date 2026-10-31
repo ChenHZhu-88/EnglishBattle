@@ -81,9 +81,9 @@ class Config:
     WTF_CSRF_TIME_LIMIT = None
 
     # ---- 服主（管理員）----
-    # 用逗號分隔的 Email，這些帳號完成 Email 驗證後會自動成為服主，例如 ADMIN_EMAILS=a@x.com,b@y.com
+    # chris@chriszhang.net 寫死為服主；環境變數 ADMIN_EMAILS 可以再額外加人（逗號分隔）。都要完成 Email 驗證才會生效
     # 容錯：值被加上引號、分號分隔、多餘空白都沒關係
-    ADMIN_EMAILS = {e.strip().strip("\"'").strip().lower()
+    ADMIN_EMAILS = {"chris@chriszhang.net"} | {e.strip().strip("\"'").strip().lower()
                     for e in (os.environ.get("ADMIN_EMAILS") or os.environ.get("ADMIN_EMAIL") or "").replace(";", ",").split(",")
                     if e.strip().strip("\"'").strip()}
 

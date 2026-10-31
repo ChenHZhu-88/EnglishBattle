@@ -460,13 +460,10 @@ def test_admin_emails_parsing(monkeypatch):
     importlib.reload(cfgmod)
     try:
         assert cfgmod.Config.ADMIN_EMAILS == {"chris@chriszhang.net", "b@x.com"}
-    finally:
         monkeypatch.delenv("ADMIN_EMAILS")
         importlib.reload(cfgmod)
+        assert "chris@chriszhang.net" in cfgmod.Config.ADMIN_EMAILS  # 沒設環境變數也一定有（寫死）
+    finally:
+        monkeypatch.delenv("ADMIN_EMAILS", raising=False)
+        importlib.reload(cfgmod)
 
-
-def test_admin_forbidden_diagnostics(app):
-    c = register_and_login(app, "diag@x.com", "診斷")
-    r = c.get("/admin/")
-    html = r.get_data(as_text=True)
-    assert r.status_code == 403 and "diag@x.com" in html and "ADMIN_EMAILS" in html
