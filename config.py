@@ -39,7 +39,7 @@ class Config:
     CONTENT_DIR = os.environ.get("CONTENT_DIR", os.path.join(BASE_DIR, "content"))
 
     # ---- 單人模式 ----
-    SECONDS_PER_BLANK = 5          # 每個空格基本 5 秒
+    SECONDS_PER_BLANK = 6          # 每個空格基本 5 秒
     LONG_WORD_LETTERS = 4          # 超過幾個字母算長單字
     SECONDS_PER_EXTRA_LETTER = 0.5 # 長單字每多一個字母多給幾秒（5 個字母 +0.5、6 個 +1…）
     TIME_GRACE = 1.0               # 網路延遲寬限秒數
