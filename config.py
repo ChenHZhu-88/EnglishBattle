@@ -84,7 +84,7 @@ class Config:
     # 用逗號分隔的 Email，這些帳號完成 Email 驗證後會自動成為服主，例如 ADMIN_EMAILS=a@x.com,b@y.com
     # 容錯：值被加上引號、分號分隔、多餘空白都沒關係
     ADMIN_EMAILS = {e.strip().strip("\"'").strip().lower()
-                    for e in os.environ.get("ADMIN_EMAILS", "").replace(";", ",").split(",")
+                    for e in (os.environ.get("ADMIN_EMAILS") or os.environ.get("ADMIN_EMAIL") or "").replace(";", ",").split(",")
                     if e.strip().strip("\"'").strip()}
 
     # ---- 結束畫面動圖 ----
