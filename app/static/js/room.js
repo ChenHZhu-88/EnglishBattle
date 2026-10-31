@@ -122,6 +122,33 @@
     scrollDown();
   }
 
+  // ---------- 邀請連結 ----------
+  const canInvite = () => S && ['waiting_opponent', 'waiting_judges', 'battle'].includes(S.status);
+  function inviteBox() {
+    const who = S.status === 'waiting_opponent' && !S.is_invite ? '對手或評審' : '評審';
+    return `<div class="invite-box">
+      <div class="small"><b>邀請朋友</b>：把連結傳給${who}，對方點開（沒登入會先登入）就能加入</div>
+      <div class="invite-row"><input type="text" class="invite-url" value="${esc(R.inviteUrl)}" readonly aria-label="邀請連結">
+        <button class="btn small copy-invite" type="button">複製連結</button>
+        ${navigator.share ? '<button class="btn small ghost share-invite" type="button">分享</button>' : ''}</div></div>`;
+  }
+  async function copyInvite(btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(R.inviteUrl); ok = true; } catch (e) {
+      // 非 https 或舊瀏覽器：退回選取文字 + execCommand
+      const inp = btn.closest('.invite-box, .invite-mini')?.querySelector('.invite-url');
+      if (inp) { inp.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+    }
+    App.toast(ok ? '已複製邀請連結！' : '複製失敗，請長按連結手動複製');
+    if (ok && btn) { const t = btn.textContent; btn.textContent = '已複製 ✓'; setTimeout(() => (btn.textContent = t), 1500); }
+  }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.copy-invite');
+    if (c) { e.preventDefault(); copyInvite(c); return; }
+    const sh = e.target.closest('.share-invite');
+    if (sh) { e.preventDefault(); navigator.share({ title: '嗆爆英文對戰邀請', text: `來看我用英文吵「${S.topic}」！`, url: R.inviteUrl }).catch(() => {}); }
+  });
+
   // ---------- 底部操作區 ----------
   function renderPanel() {
     const role = myRole();
@@ -138,15 +165,15 @@
       ? `<div class="judge-bar">${presets.map((p, i) => `<button class="btn small alt dm-btn" type="button" data-i="${i}">${esc(p)}</button>`).join('')}</div>` : '';
 
     if (S.status === 'waiting_opponent') {
-      html = `<div class="answer"><div class="wait">等待挑戰者加入…（房號 <b>${S.code}</b>）<br>對手可以從多人大廳的房間列表接受挑戰。</div></div>`;
+      html = `<div class="answer"><div class="wait">等待挑戰者加入…（房號 <b>${S.code}</b>）<br>對手可以從多人大廳的房間列表接受挑戰，或用下面的連結直接加入。</div>${inviteBox()}</div>`;
     } else if (S.status === 'waiting_judges') {
       const need = Math.max(0, jmin - S.judges.length);
       const chalOnline = S.challenger && S.online.includes(S.challenger.id);
       if (role === 'host') {
         html = `<div class="answer"><div class="wait">${need ? `還差 <b>${need}</b> 位評審才能開始（評審 ${S.judges.length}/${S.judges_max}）` : chalOnline ? '評審到齊了，隨時可以開始！' : '對手暫時離線，等他回來…'}</div>
-          <button class="btn block" id="startBtn" type="button" ${need || !chalOnline ? 'disabled' : ''}>開始對嗆</button></div>`;
+          <button class="btn block" id="startBtn" type="button" ${need || !chalOnline ? 'disabled' : ''}>開始對嗆</button>${need ? inviteBox() : ''}</div>`;
       } else {
-        html = `<div class="answer"><div class="wait">${need ? `等待評審加入（還差 ${need} 位）` : '評審到齊，等房主按開始…'}</div></div>`;
+        html = `<div class="answer"><div class="wait">${need ? `等待評審加入（還差 ${need} 位）` : '評審到齊，等房主按開始…'}</div>${need ? inviteBox() : ''}</div>`;
       }
       html += judgeBar;
     } else if (S.status === 'battle') {
@@ -250,6 +277,7 @@
           <ul class="judge-list">${S.judges.map(j => `<li><span class="dot ${S.online.includes(j.id) ? 'on' : ''}"></span><img src="${R.badgeBase}${j.badge}.svg" alt="">${esc(j.name)}${S.voted_ids.includes(j.id) ? ' <span class="pill ok">已投</span>' : ''}</li>`).join('') || '<li class="muted small">還沒有評審</li>'}</ul>
           <div class="small muted">至少 ${S.judges_min} 位評審才能開始，評審由系統隨機分配。</div>
         </div>
+        ${canInvite() ? `<div class="invite-mini"><input type="text" class="invite-url" value="${esc(R.inviteUrl)}" readonly aria-label="邀請連結"><button class="btn small copy-invite" type="button">複製邀請連結</button></div>` : ''}
         <div class="small muted">房號 ${S.code} · 雙方各 ${S.total_lines / 2} 句、每句 60 秒、只能用英文</div>
       </div>`;
   }

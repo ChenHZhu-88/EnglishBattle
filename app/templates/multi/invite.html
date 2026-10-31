@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}對戰邀請 {{ code }}{% endblock %}
+{% block content %}
+{% set badge_url = url_for('static', filename='img/badges/__B__.svg') %}
+<div class="stack" style="max-width:560px;margin:0 auto">
+  <div class="card stack invite-card">
+    <div class="spread"><span class="pill">房間 {{ code }}</span><span class="pill">{{ room.status_name }}</span></div>
+    <div class="small muted">你被邀請加入一場英文對嗆！主題</div>
+    <h1 style="margin:0">{{ room.topic }}</h1>
+    <div class="vs">
+      <div class="side">
+        <img src="{{ badge_url.replace('__B__', room.host.badge) }}" alt="" width="52" height="52">
+        <b>{{ room.host.name }}</b><span class="small muted">Lv.{{ room.host.level }} {{ room.host.title }} · 房主</span>
+      </div>
+      <div class="x">VS</div>
+      <div class="side">
+        {% if room.challenger %}
+        <img src="{{ badge_url.replace('__B__', room.challenger.badge) }}" alt="" width="52" height="52">
+        <b>{{ room.challenger.name }}</b><span class="small muted">Lv.{{ room.challenger.level }} {{ room.challenger.title }}</span>
+        {% else %}
+        <div class="seat-empty">?</div><b class="muted">等你來挑戰</b>
+        {% endif %}
+      </div>
+    </div>
+    <div class="small muted num" style="text-align:center">評審 {{ room.judges|length }} / {{ room.judges_max }} 人 · 至少 {{ room.judges_min }} 位評審才能開打</div>
+
+    {% if busy_msg %}
+      <div class="flash error">{{ busy_msg }}</div>
+      <a class="btn" href="{{ url_for('multi.room', code=busy_code) }}">回到我的房間</a>
+    {% else %}
+      <div class="stack" style="gap:10px">
+        {% if can_challenge %}
+        <form method="post" action="{{ url_for('multi.join', code=code) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn block" type="submit">接受挑戰（當對手）</button>
+        </form>
+        {% endif %}
+        {% if can_judge %}
+        <form method="post" action="{{ url_for('multi.judge_room', code=code) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn {{ 'ghost' if can_challenge else 'alt' }} block" type="submit">當評審（刷彈幕、投票拿 EXP）</button>
+        </form>
+        {% endif %}
+        {% if not can_challenge and not can_judge %}
+        <div class="flash error">這間房的位置都滿了。</div>
+        <a class="btn ghost" href="{{ url_for('multi.lobby') }}">回多人大廳</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

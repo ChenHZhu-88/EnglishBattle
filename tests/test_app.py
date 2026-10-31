@@ -79,11 +79,12 @@ def _play(app, c, difficulty, correct=True):
 def test_single_win_and_lose(app):
     c = register_and_login(app, "s@x.com", "單人王")
     run_id, end = _play(app, c, "elementary", correct=True)
-    assert end["result"] == "win" and end["exp"]["gained"] == 10 and end["exp"]["first_clear"]
+    first_exp = app.config["EXP_SINGLE_FIRST"]["elementary"]
+    assert end["result"] == "win" and end["exp"]["gained"] == first_exp and end["exp"]["first_clear"]
     with app.app_context():
         u = User.query.filter_by(email="s@x.com").first()
         assert ScriptClear.query.filter_by(user_id=u.id).count() == 1
-        assert u.exp == 10
+        assert u.exp == first_exp
     assert "復盤" in c.get(f"/single/review/{run_id}").get_data(as_text=True)
     # 第二次一定抽到另一個未破腳本
     run2, end2 = _play(app, c, "elementary", correct=True)
@@ -355,7 +356,8 @@ def test_translator_option(app):
         if step["type"] == "end" or step.get("result") in ("win", "lose"):
             break
     assert saw_zh
-    assert step["result"] == "win" and step["exp"]["translator"] and step["exp"]["gained"] == 6  # 10 × 0.6
+    want = max(1, round(app.config["EXP_SINGLE_FIRST"]["elementary"] * app.config["TRANSLATOR_EXP_RATIO"]))
+    assert step["result"] == "win" and step["exp"]["translator"] and step["exp"]["gained"] == want  # 首破 × 0.6
     # 關掉
     c.post("/settings", data={"action": "translator", "translator": "0"})
     with app.app_context():
@@ -380,3 +382,48 @@ def test_add_missing_columns_on_old_db(tmp_path):
     a = create_app(OldDB)
     with a.app_context():
         assert db.session.get(User, 1).translator is False
+
+
+def test_invite_link(app):
+    """邀請連結：沒登入先去登入（註冊/驗證後也記得），登入後到邀請頁選擇當挑戰者或評審。"""
+    manager.rooms.clear()
+    manager.user_room.clear()
+    host = register_and_login(app, "ih@x.com", "邀請人")
+    r = host.post("/multi/create", data={"topic": "珍奶要不要加珍珠"})
+    code = r.headers["Location"].split("/")[-1]
+    assert "/multi/r/" + code in host.get(f"/multi/room/{code}").get_data(as_text=True)
+    # 沒登入 → 導到登入頁，並帶著 next
+    guest = app.test_client()
+    r = guest.get(f"/multi/r/{code}")
+    assert r.status_code == 302 and "/login" in r.headers["Location"] and code in r.headers["Location"]
+    login_page = guest.get(r.headers["Location"]).get_data(as_text=True)
+    assert code in login_page  # 登入頁提示「你收到房間 XXX 的對戰邀請」
+    # 先去註冊、收驗證信，再登入（沒有 next 參數）→ 還是回到邀請頁
+    pw = "password123"
+    r = guest.post("/register", data={"email": "ig@x.com", "nickname": "被邀請", "password": pw, "password2": pw})
+    link = re.search(r'href="(http[^"]+/verify/[^"]+)"', r.get_data(as_text=True)).group(1)
+    guest.get(link.split("localhost", 1)[1])
+    r = guest.post("/login", data={"email": "ig@x.com", "password": pw})
+    assert r.status_code == 302 and r.headers["Location"].endswith(f"/multi/r/{code}")
+    page = guest.get(f"/multi/r/{code}").get_data(as_text=True)
+    assert "接受挑戰（當對手）" in page and "當評審" in page
+    # 接受挑戰
+    r = guest.post(f"/multi/join/{code}")
+    assert r.headers["Location"].endswith(f"/multi/room/{code}")
+    assert manager.get(code).status == "waiting_judges"
+    # 已經在房間的人點連結 → 直接進房
+    assert guest.get(f"/multi/r/{code}").headers["Location"].endswith(f"/multi/room/{code}")
+    # 第三個人：只能當評審（指定房間，不是隨機）
+    j = register_and_login(app, "ij@x.com", "評審甲")
+    page = j.get(f"/multi/r/{code}").get_data(as_text=True)
+    assert "接受挑戰（當對手）" not in page and "當評審" in page
+    # 不是成員直接開房間網址 → 導到邀請頁
+    assert j.get(f"/multi/room/{code}").headers["Location"].endswith(f"/multi/r/{code}")
+    r = j.post(f"/multi/r/{code}/judge")
+    assert r.headers["Location"].endswith(f"/multi/room/{code}")
+    with app.app_context():
+        jid = User.query.filter_by(email="ij@x.com").first().id
+    assert jid in manager.get(code).judges
+    # 不存在的房間
+    r = j.get("/multi/r/ZZZZZZ")
+    assert r.status_code == 302 and r.headers["Location"].endswith("/multi")

@@ -271,6 +271,28 @@ class RoomManager:
             self.broadcast(st)
             return st, None
 
+    def join_judge(self, user, code):
+        """用邀請連結指定加入某一間房當評審。"""
+        with self.lock:
+            st = self.rooms.get(code)
+            if not st or st.status not in ("waiting_opponent", "waiting_judges", "battle"):
+                return None, "這個房間已經結束或不存在"
+            if st.role_of(user.id):
+                return st, None
+            if user.id in st.players():
+                return st, None
+            msg, _ = self.busy_error(user.id)
+            if msg:
+                return None, msg
+            if len(st.judges) >= cfg("JUDGES_MAX"):
+                return None, "評審席已經滿了"
+            st.judges.append(user.id)
+            self.user_room[user.id] = st.code
+            self._add_member(st.room_id, user.id, "judge")
+            db.session.commit()
+            self.broadcast(st)
+            return st, None
+
     @staticmethod
     def _add_member(room_id, uid, role):
         m = RoomMember.query.filter_by(room_id=room_id, user_id=uid).first()

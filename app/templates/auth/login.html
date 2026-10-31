@@ -3,6 +3,7 @@
 {% block content %}
 <div class="card" style="max-width:420px;margin:0 auto">
   <h1>登入</h1>
+  {% if invite_code %}<div class="flash ok" style="margin-bottom:12px">你收到房間 <b>{{ invite_code }}</b> 的對戰邀請，登入後會直接帶你過去。還沒有帳號？先<a href="{{ url_for('auth.register') }}">註冊</a>，驗證完登入一樣會帶你回去。</div>{% endif %}
   <form method="post" class="stack">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label class="field">Email<input type="email" name="email" id="email" required autocomplete="email" value="{{ unverified_email or '' }}"></label>

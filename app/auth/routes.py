@@ -1,7 +1,7 @@
 import re
 from datetime import timedelta
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
 from ..extensions import db
@@ -101,10 +101,16 @@ def resend():
     return redirect(url_for("auth.login"))
 
 
+def _safe_next(nxt):
+    return nxt if nxt and nxt.startswith("/") and not nxt.startswith("//") else None
+
+
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
         return redirect(url_for("main.lobby"))
+    if _safe_next(request.args.get("next")):
+        session["next_url"] = request.args["next"]  # 記住要去哪（就算先去註冊、收驗證信也不會忘）
     unverified_email = None
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
@@ -119,11 +125,11 @@ def login():
             flash("帳號尚未完成 Email 驗證", "error")
         else:
             login_user(user, remember=bool(request.form.get("remember")), duration=timedelta(days=30))
-            nxt = request.args.get("next", "")
-            if not nxt.startswith("/") or nxt.startswith("//"):
-                nxt = url_for("main.lobby")
-            return redirect(nxt)
-    return render_template("auth/login.html", unverified_email=unverified_email)
+            nxt = _safe_next(request.args.get("next")) or _safe_next(session.pop("next_url", None))
+            return redirect(nxt or url_for("main.lobby"))
+    pending = session.get("next_url") or ""
+    invite_code = pending.split("/multi/r/", 1)[1].split("/")[0] if "/multi/r/" in pending else None
+    return render_template("auth/login.html", unverified_email=unverified_email, invite_code=invite_code)
 
 
 @bp.route("/logout")

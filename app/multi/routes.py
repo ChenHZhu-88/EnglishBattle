@@ -58,6 +58,38 @@ def judge():
     return redirect(url_for("multi.room", code=st.code))
 
 
+@bp.route("/multi/r/<code>")
+@login_required
+def invite(code):
+    """邀請連結：房主複製給朋友。沒登入會先到登入頁，登入後回到這裡選擇當挑戰者或評審。"""
+    code = code.upper()
+    st = manager.get(code)
+    if st and st.role_of(current_user.id):
+        return redirect(url_for("multi.room", code=code))
+    if st is None or st.status not in ("waiting_opponent", "waiting_judges", "battle"):
+        r = Room.query.filter_by(code=code).first()
+        if r and RoomMember.query.filter_by(room_id=r.id, user_id=current_user.id).first():
+            return redirect(url_for("multi.result", code=code))
+        flash("這個邀請連結的房間已經結束或不存在", "error")
+        return redirect(url_for("multi.lobby"))
+    busy_msg, busy_code = manager.busy_error(current_user.id)
+    snap = manager.snapshot(st)
+    can_challenge = st.status == "waiting_opponent" and not st.is_invite
+    can_judge = st.status in ("waiting_opponent", "waiting_judges", "battle") and len(st.judges) < snap["judges_max"]
+    return render_template("multi/invite.html", room=snap, code=code, can_challenge=can_challenge,
+                           can_judge=can_judge, busy_msg=busy_msg, busy_code=busy_code)
+
+
+@bp.route("/multi/r/<code>/judge", methods=["POST"])
+@login_required
+def judge_room(code):
+    st, err = manager.join_judge(current_user, code.upper())
+    if err:
+        flash(err, "error")
+        return redirect(url_for("multi.lobby"))
+    return redirect(url_for("multi.room", code=st.code))
+
+
 @bp.route("/multi/room/<code>")
 @login_required
 def room(code):
@@ -66,9 +98,12 @@ def room(code):
         r = Room.query.filter_by(code=code).first()
         if r and RoomMember.query.filter_by(room_id=r.id, user_id=current_user.id).first():
             return redirect(url_for("multi.result", code=code))
-        flash("你不在這個房間（評審需從大廳「我要當評審」隨機加入）", "error")
+        if st is not None:  # 房間還在：導到邀請頁讓他選擇加入方式
+            return redirect(url_for("multi.invite", code=code))
+        flash("你不在這個房間", "error")
         return redirect(url_for("multi.lobby"))
-    return render_template("multi/room.html", code=code, role=st.role_of(current_user.id))
+    return render_template("multi/room.html", code=code, role=st.role_of(current_user.id),
+                           invite_path=url_for("multi.invite", code=code))
 
 
 @bp.route("/multi/result/<code>")

@@ -41,6 +41,7 @@ window.ROOM = {
   resultUrl: "{{ url_for('multi.result', code=code) }}",
   loseGif: {{ reaction_gif('lose')|tojson }},
   lobbyUrl: "{{ url_for('multi.lobby') }}",
+  inviteUrl: location.origin + {{ invite_path|tojson }},
   badgeBase: "{{ url_for('static', filename='img/badges/') }}"
 };
 </script>
