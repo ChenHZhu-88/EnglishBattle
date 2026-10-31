@@ -79,7 +79,7 @@ class Config:
     # ---- 結束畫面動圖 ----
     # 也可以直接把 win.gif / lose.gif 放進 app/static/img/reactions/，沒有就用內建動畫
     WIN_GIF_URL = os.environ.get("WIN_GIF_URL", "")
-    LOSE_GIF_URL = os.environ.get("LOSE_GIF_URL", "")
+    LOSE_GIF_URL = os.environ.get("LOSE_GIF_URL", "https://media.tenor.com/izTNkY2BgkAAAAAe/fade-away-oooooooooooo.png")
 
 
 class TestConfig(Config):

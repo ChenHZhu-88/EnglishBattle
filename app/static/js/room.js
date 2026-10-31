@@ -257,7 +257,8 @@
       if (e) body += `<div class="expbox"><b>+${e.gained} EXP</b>${e.leveled_up ? `<div>升級！Lv.${e.old_level} → <b>Lv.${e.new_level}</b>${e.new_title ? `，獲得頭銜「${esc(e.title)}」` : ''}</div>` : ''}</div>`;
     }
     ov.className = 'overlay ' + cls;
-    ov.innerHTML = `<div class="panel"><div class="headline">${esc(head)}</div>${body}
+    const loseImg = (cls === 'lose' && S.status !== 'cancelled' && R.loseGif) ? `<div class="react"><img class="react-gif" src="${esc(R.loseGif)}" alt="失敗圖"></div>` : '';
+    ov.innerHTML = `<div class="panel">${loseImg}<div class="headline">${esc(head)}</div>${body}
       <div class="btns"><a class="btn" href="${R.resultUrl}">看完整紀錄</a><button class="btn ghost" type="button" id="closeOv">留在房間</button></div></div>`;
     document.body.appendChild(ov);
     $('closeOv').addEventListener('click', () => ov.remove());

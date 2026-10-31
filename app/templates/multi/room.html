@@ -39,6 +39,7 @@ window.ROOM = {
   role: {{ role|tojson }},
   reportUrl: "{{ url_for('multi.report') }}",
   resultUrl: "{{ url_for('multi.result', code=code) }}",
+  loseGif: {{ reaction_gif('lose')|tojson }},
   lobbyUrl: "{{ url_for('multi.lobby') }}",
   badgeBase: "{{ url_for('static', filename='img/badges/') }}"
 };

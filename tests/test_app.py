@@ -89,6 +89,12 @@ def test_single_win_and_lose(app):
     run2, end2 = _play(app, c, "elementary", correct=True)
     with app.app_context():
         assert db.session.get(SingleRun, run2).script_file != db.session.get(SingleRun, run_id).script_file
+    # 把剩下的腳本也破完（腳本數量會隨內容增加）
+    import os
+    with app.app_context():
+        total = len([f for f in os.listdir(os.path.join(app.config["CONTENT_DIR"], "scripts", "elementary")) if f.endswith(".txt")])
+    for _ in range(total - 2):
+        _play(app, c, "elementary", correct=True)
     # 全破後自動導到自選頁
     r = c.post("/single/start", data={"difficulty": "elementary"})
     assert "/pick" in r.headers["Location"]
