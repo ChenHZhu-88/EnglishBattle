@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: The client is furious. Who approved this design? ; 客戶氣炸了，誰核准這個設計的？;
+ME: You did. Your "signature" is on the "approval" form. ; 你啊，核准單上有你的簽名。;
+OPP: I signed it, but I didn't approve it emotionally. ; 我是簽了，但我情感上沒有核准。;
+ME: "Emotional" approval isn't a legally "recognized" concept. ; 情感上的核准不是法律承認的概念。;
+OPP: You should have stopped me. That's your job. ; 你應該阻止我，那是你的工作。;
+ME: I sent you three "warnings", all "documented" in writing. ; 我寄了三次警告給你，全部有書面紀錄。;
+OPP: I don't read long emails. ; 我不看長的 email。;
+ME: The last one "contained" exactly four "words". ; 最後一封剛好只有四個字。;
+OPP: Then the real problem is communication. ; 那真正的問題出在溝通。;
+ME: The problem is your "chronic" lack of "accountability". ; 問題是你長期缺乏擔當。;
+OPP: Let's not point fingers. We're a team. ; 我們別互相指責，我們是一個團隊。;
+ME: You only "discover" teamwork when there's "blame" to share. ; 你只有在要分攤責任時才會發現團隊合作。;

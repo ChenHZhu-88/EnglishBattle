@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: Bro, want to be your own boss and earn passive income? ; 兄弟，想不想自己當老闆、賺被動收入？;
+ME: Your "entrepreneurial" journey sounds "suspiciously" like a pyramid. ; 你的創業之路聽起來可疑地像一座金字塔。;
+OPP: It's not a pyramid. It's a triangle of opportunity. ; 那不是金字塔，是機會三角形。;
+ME: Renaming a "scheme" doesn't make it "legitimate". ; 幫騙局改名不會讓它變合法。;
+OPP: I made fifty thousand last month! ; 我上個月賺了五萬！;
+ME: Your "revenue" came "exclusively" from recruiting your relatives. ; 你的收入完全來自拉你的親戚入會。;
+OPP: Family supports family. ; 家人就是要挺家人。;
+ME: Your grandmother "purchased" three years of "supplements". ; 你阿嬤買了三年份的保健品。;
+OPP: And she's never been healthier! ; 而且她從來沒這麼健康過！;
+ME: She's using them as "decorations" in her "garden". ; 她拿它們當花園裡的裝飾。;
+OPP: So? Are you joining or not? ; 所以呢？你到底要不要加入？;
+ME: I "respectfully" decline your "lucrative" opportunity. ; 我恭敬地婉拒你這個「暴利」的機會。;

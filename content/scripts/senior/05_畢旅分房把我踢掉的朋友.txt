@@ -1,0 +1,12 @@
+OPP: Sorry, the room only fits four. You're the fifth. ; 抱歉，房間只能住四個，你是第五個。;
+ME: We "promised" to share a room since tenth grade. ; 我們從高一就說好要住同一間。;
+OPP: Plans change. Kevin brought a speaker. ; 計畫會變嘛，Kevin 帶了喇叭。;
+ME: So you "replaced" me with a speaker? ; 所以你們用一顆喇叭取代我？;
+OPP: It's a really good speaker. ; 那顆喇叭真的很讚。;
+ME: I'm the one who "organized" the whole trip! ; 整個畢旅都是我規劃的欸！;
+OPP: And we appreciate that. Truly. ; 我們很感激，真的。;
+ME: Your "appreciation" sounds very cheap right now. ; 你的感激現在聽起來很廉價。;
+OPP: You can visit us anytime. ; 你可以隨時來我們房間玩。;
+ME: Sure. I'll bring the "snacks" I bought for everyone. ; 好啊，我會帶我幫大家買的零食。;
+OPP: Wait, you bought snacks for us? ; 等等，你有幫我們買零食？;
+ME: I did. Now they belong to me and my new "roommates". ; 本來有。現在它們屬於我和我的新室友。;

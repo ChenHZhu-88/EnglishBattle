@@ -1,0 +1,12 @@
+OPP: Great news, everyone. My project got approved! ; 好消息，各位，我的專案通過了！;
+ME: Your project? I "designed" every single slide. ; 你的專案？每一張投影片都是我做的。;
+OPP: I came up with the vision. ; 願景是我想的。;
+ME: Your vision was one sentence on a "napkin". ; 你的願景是餐巾紙上的一句話。;
+OPP: Great ideas start small. ; 偉大的點子都是從小開始的。;
+ME: So does "credit" stealing. ; 搶功勞也是。;
+OPP: You're just an intern. Interns support. ; 你只是實習生，實習生就是輔助。;
+ME: I also stayed until midnight to fix your "mistakes". ; 我還留到半夜幫你修錯。;
+OPP: Everyone makes mistakes. ; 每個人都會犯錯。;
+ME: Not everyone presents the "budget" in the wrong "currency". ; 不是每個人都會把預算用錯幣別拿去報告。;
+OPP: ...That was a test. And you passed. ; ……那是測試，你通過了。;
+ME: Great. Then put my name on the "report". ; 很好，那把我的名字放在報告上。;

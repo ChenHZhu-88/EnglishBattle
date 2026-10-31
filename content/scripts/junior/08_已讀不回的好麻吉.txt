@@ -1,0 +1,12 @@
+OPP: Hey! Why do you look so angry? ; 嘿！你幹嘛一臉生氣？;
+ME: You "read" my message and didn't reply. ; 你已讀我訊息不回。;
+OPP: I was busy. ; 我在忙啊。;
+ME: You posted three "stories" in that hour. ; 你那一小時發了三則限動。;
+OPP: Posting is fast. Replying needs thinking. ; 發限動很快，回訊息要思考。;
+ME: I only asked if you wanted "pizza". ; 我只是問你要不要吃披薩。;
+OPP: That's a big question! Pepperoni or Hawaiian? ; 那是很大的問題耶！臘腸還是夏威夷？;
+ME: It took you two days to "decide"? ; 你花兩天才決定？;
+OPP: Yes. And my answer is yes. ; 對，我的答案是要。;
+ME: Too late. I already "ate" it. ; 太遲了，我已經吃掉了。;
+OPP: All of it?! ; 全部？！;
+ME: I'll answer you in two "days". ; 兩天後再回你。;

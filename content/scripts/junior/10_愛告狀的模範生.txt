@@ -1,0 +1,12 @@
+OPP: Teacher! He is eating snacks in class! ; 老師！他上課在吃零食！;
+ME: It was one tiny "cookie". ; 只是一塊小餅乾。;
+OPP: One cookie today, a whole cake tomorrow. ; 今天一塊餅乾，明天就整個蛋糕。;
+ME: You "report" everything to the teacher. ; 你什麼都要跟老師告狀。;
+OPP: Because I care about our class. ; 因為我關心我們班。;
+ME: You care about being the teacher's "pet". ; 你在乎的是當老師的乖寶寶。;
+OPP: That's not true. I'm just honest. ; 才不是，我只是誠實。;
+ME: Then be honest. Who "broke" the window last week? ; 那誠實點啊，上禮拜誰打破窗戶的？;
+OPP: That... was the wind. ; 那……是風。;
+ME: The wind doesn't play "baseball". ; 風才不會打棒球。;
+OPP: Shh! Okay, I won't tell about the cookie. ; 噓！好啦，餅乾的事我不講。;
+ME: Good. Now give me one of your "chips". ; 很好，現在分我一片你的洋芋片。;

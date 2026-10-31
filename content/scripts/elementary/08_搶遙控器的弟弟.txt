@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Give me the remote! It is my turn! ; 遙控器給我！輪到我了！;
+ME: You watched TV all "morning". ; 你整個早上都在看電視。;
+OPP: That was cartoons. Cartoons do not count. ; 那是卡通，卡通不算。;
+ME: That is not "fair"! ; 這不公平！;
+OPP: I am younger. Mom says you must share. ; 我比較小，媽媽說你要讓我。;
+ME: Mom also said no TV before "homework". ; 媽媽也說寫完作業才能看電視。;
+OPP: I finished my homework. ; 我寫完作業了。;
+ME: You only drew a "rabbit" on it. ; 你只是在上面畫了一隻兔子。;
+OPP: It is a very good rabbit. ; 那是一隻很棒的兔子。;
+ME: I am going to "tell" Mom. ; 我要去跟媽媽講。;
+OPP: Mom! He is being mean to me! ; 媽！他欺負我！;
+ME: Okay, okay. Here is the remote with no "batteries". ; 好啦好啦，遙控器給你，沒有電池的那支。;

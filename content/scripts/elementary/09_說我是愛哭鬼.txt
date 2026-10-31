@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Cry baby! Cry baby! ; 愛哭鬼！愛哭鬼！;
+ME: I am not "crying"! ; 我才沒在哭！;
+OPP: Then why are your eyes wet? ; 那你眼睛怎麼濕濕的？;
+ME: Because I am "sleepy". ; 因為我想睡覺。;
+OPP: You cried when your ice cream fell. ; 你冰淇淋掉了也哭。;
+ME: That ice cream was "chocolate"! ; 那可是巧克力口味的！;
+OPP: You cried at the dog movie. ; 你看狗狗電影也哭。;
+ME: The dog was so "brave"! ; 那隻狗很勇敢欸！;
+OPP: Everybody saw you. Even the teacher. ; 大家都看到了，連老師也是。;
+ME: The teacher "cried" too. ; 老師也哭了啊。;
+OPP: ...Really? ; ……真的嗎？;
+ME: Yes. So you are the only one with no "heart". ; 對，所以只有你是沒心沒肺的人。;

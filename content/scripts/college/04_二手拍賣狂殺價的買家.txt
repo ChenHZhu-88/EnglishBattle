@@ -1,0 +1,14 @@
+OPP: Hi, is this still available? Can you do fifty? ; 嗨，這還在嗎？五十塊可以嗎？;
+ME: It's listed at two "thousand". It's a brand-new jacket. ; 標價兩千，是全新外套。;
+OPP: Brand-new? Then why are you selling it? ; 全新？那你幹嘛賣？;
+ME: It was a gift. It's the wrong "size". ; 是別人送的，尺寸不對。;
+OPP: So it's useless to you. Useless things are worth zero. ; 所以對你沒用，沒用的東西價值是零。;
+ME: By that "logic", your offer is also "worthless". ; 照這個邏輯，你的出價也一文不值。;
+OPP: Okay, a hundred. Final offer. And free shipping. ; 好，一百，最後出價，還要免運。;
+ME: Shipping costs more than your "offer". ; 運費都比你的出價高。;
+OPP: Then deliver it yourself. I'm only an hour away. ; 那你自己送來，我離你才一小時。;
+ME: So I drive two hours just to "lose" money? ; 所以我來回開兩小時的車去賠錢？;
+OPP: You'll make a friend! ; 你會交到一個朋友啊！;
+ME: I'm not running a "charity". Two thousand, or goodbye. ; 我不是在做慈善。兩千，不然掰。;
+OPP: Fine. Two thousand... in installments? ; 好吧，兩千……可以分期嗎？;
+ME: You've been "blocked". ; 你已被封鎖。;

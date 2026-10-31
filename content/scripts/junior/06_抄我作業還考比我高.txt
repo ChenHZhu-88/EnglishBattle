@@ -1,0 +1,12 @@
+OPP: Ha! I got ninety on the math test. You got eighty? ; 哈！我數學考九十，你八十？;
+ME: You copied my "homework" every single day! ; 你每天都抄我作業！;
+OPP: Copying is a kind of studying. ; 抄也是一種讀書。;
+ME: Then you should "thank" me for teaching you. ; 那你應該謝謝我教你。;
+OPP: Thanks... Teacher. ; 謝啦……老師。;
+ME: Don't be so "rude" about it. ; 少在那邊沒禮貌。;
+OPP: Maybe you should copy my test next time. ; 也許你下次可以抄我的考卷。;
+ME: Your homework had all my "mistakes" in it, too. ; 你的作業裡連我的錯都一起抄了。;
+OPP: Yeah, and I fixed them. I'm smarter than you. ; 對啊，我都改掉了，我比你聰明。;
+ME: Then why did you "need" my homework? ; 那你幹嘛還需要我的作業？;
+OPP: ...Because it was faster. ; ……因為比較快。;
+ME: Great. From now on, you can be "fast" alone. ; 很好，以後你就自己一個人快吧。;

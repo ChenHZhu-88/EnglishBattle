@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Ha ha! Why did you draw a potato? ; 哈哈！你幹嘛畫一顆馬鈴薯？;
+ME: It is not a potato. It is a "dinosaur"! ; 那不是馬鈴薯，是恐龍！;
+OPP: Where are its legs? ; 那牠的腳在哪？;
+ME: It is "sitting" down. ; 牠坐下來了。;
+OPP: Why is it brown? ; 為什麼是咖啡色的？;
+ME: It played in the "mud". ; 牠去玩泥巴了。;
+OPP: Your dinosaur looks sad. ; 你的恐龍看起來好難過。;
+ME: Because you called it a "potato". ; 因為你叫牠馬鈴薯。;
+OPP: My drawing is better. Look! ; 我畫的比較好，你看！;
+ME: Your cat has six "legs". ; 你的貓有六隻腳耶。;
+OPP: It is a super cat! ; 那是超級貓！;
+ME: Then my potato can eat your "cat". ; 那我的馬鈴薯可以吃掉你的貓。;

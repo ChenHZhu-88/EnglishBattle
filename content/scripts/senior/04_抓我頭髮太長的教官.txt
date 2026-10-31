@@ -1,0 +1,12 @@
+OPP: Your hair is touching your collar. That's against the rules. ; 你的頭髮碰到衣領了，違反規定。;
+ME: It's only one "centimeter" over. ; 只超過一公分而已。;
+OPP: One centimeter today, a ponytail tomorrow. ; 今天一公分，明天就綁馬尾。;
+ME: Hair grows "naturally". I can't control it. ; 頭髮是自然長的，我控制不了。;
+OPP: That's why scissors exist. ; 所以才有剪刀這種東西。;
+ME: This rule is "outdated" and makes no sense. ; 這規定過時又沒道理。;
+OPP: Rules build discipline. ; 規定培養紀律。;
+ME: Discipline comes from "responsibility", not haircuts. ; 紀律來自責任感，不是髮型。;
+OPP: Hmm. Interesting point. Still, cut it by Friday. ; 嗯，有意思的論點。但還是星期五前剪掉。;
+ME: Can I at least choose the "style"? ; 那至少能讓我選髮型嗎？;
+OPP: Sure. Any style you want, as long as it's short. ; 當然，你想剪什麼都行，只要夠短。;
+ME: Great. I'll go "bald" and blind everyone in the sun. ; 好，我直接理光頭，在太陽下閃瞎所有人。;

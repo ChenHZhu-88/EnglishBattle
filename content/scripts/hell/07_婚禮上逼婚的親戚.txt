@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: Look at your cousin. Married at twenty-six. When is your turn? ; 看看你表姊，二十六歲就結婚了。什麼時候輪到你？;
+ME: My "priorities" are currently my "career" and my inner peace. ; 我目前的優先事項是事業和內心平靜。;
+OPP: A career won't keep you warm at night. ; 事業晚上又不能幫你取暖。;
+ME: My "electric" blanket is "remarkably" reliable. ; 我的電熱毯可靠得驚人。;
+OPP: You're too picky. That's your problem. ; 你太挑了，這就是你的問題。;
+ME: Having "standards" isn't the same as being "unreasonable". ; 有標準不等於不講理。;
+OPP: My friend's son is a doctor. Single. Forty-five. ; 我朋友的兒子是醫生，單身，四十五歲。;
+ME: Your "matchmaking" skills are "tragically" outdated. ; 你的作媒技巧過時得很悲劇。;
+OPP: At least meet him. He owns three apartments. ; 至少見個面嘛，他有三間房子。;
+ME: Then why is he still "single", Auntie? ; 那他為什麼還單身，阿姨？;
+OPP: ...He's very focused on his career. ; ……他很專注在事業上。;
+ME: How "ironic". His "priorities" sound exactly like mine. ; 真諷刺，他的優先事項聽起來跟我一模一樣。;

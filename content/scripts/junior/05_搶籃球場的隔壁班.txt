@@ -1,0 +1,12 @@
+OPP: This court is ours. Go play somewhere else. ; 這個球場是我們的，去別的地方玩。;
+ME: We "booked" it at lunch. ; 我們午餐時就登記了。;
+OPP: We've played here every day since seventh grade. ; 我們從七年級就天天在這打。;
+ME: That doesn't make you the "owner". ; 那不代表你是主人。;
+OPP: Fine. Let's settle it with a game. Loser leaves. ; 好，打一場決定，輸的走。;
+ME: You'll lose. You missed ten free "throws" yesterday. ; 你會輸啦，你昨天罰球漏了十顆。;
+OPP: The wind was strong. ; 那是風太大。;
+ME: We play "indoors". ; 我們在室內打欸。;
+OPP: ...The air conditioner was strong. ; ……那是冷氣太強。;
+ME: Your excuses are worse than your "shooting". ; 你的藉口比你的投籃還爛。;
+OPP: Okay, start the game! ; 好啦，開始比賽！;
+ME: Bring tissues. You'll need them when you "lose". ; 帶衛生紙吧，輸了你會需要。;

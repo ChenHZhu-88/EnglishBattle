@@ -1,0 +1,12 @@
+OPP: YES, MOM, I'M AT THE LIBRARY! WHAT? ; 對啦媽，我在圖書館！什麼？;
+ME: Excuse me, this is a "quiet" zone. ; 不好意思，這裡是安靜區。;
+OPP: Hold on, Mom. ... I'm whispering. ; 等一下，媽。……我有在小聲啊。;
+ME: People on the "third" floor can hear you. ; 三樓的人都聽得到你。;
+OPP: It's an important call. ; 這通電話很重要。;
+ME: You've been discussing your "dinner" for twenty minutes. ; 你已經討論晚餐討論二十分鐘了。;
+OPP: Dinner IS important. ; 晚餐本來就很重要。;
+ME: So are my "finals" tomorrow. ; 我明天的期末考也很重要。;
+OPP: Then go study in a cafe. ; 那你去咖啡廳讀啊。;
+ME: The library was literally "built" for studying. ; 圖書館根本就是為了讀書蓋的。;
+OPP: Fine. Mom, I'll call you back. Someone is being dramatic. ; 好啦，媽，我等下回你。有人很誇張。;
+ME: Tell her I said hi. Everyone here already "knows" her. ; 幫我跟她問好，這裡每個人都已經認識她了。;

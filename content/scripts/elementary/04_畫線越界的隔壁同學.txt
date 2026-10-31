@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Your elbow is over the line! ; 你的手肘超線了！;
+ME: It is only a "little" bit. ; 只超過一點點而已。;
+OPP: A little bit is still over. Move it! ; 一點點也是超過，移開！;
+ME: Your "pencil" is on my side too! ; 你的鉛筆也在我這邊！;
+OPP: My pencil is visiting. It is a guest. ; 我的鉛筆是來拜訪的，它是客人。;
+ME: Then your guest must say "please". ; 那你的客人要說「請」。;
+OPP: Pencils cannot talk, silly. ; 鉛筆不會講話啦，笨蛋。;
+ME: Elbows cannot "read" lines either. ; 手肘也看不懂線啊。;
+OPP: This line is the law of this desk! ; 這條線是這張桌子的法律！;
+ME: You drew it with a "crayon". ; 你是用蠟筆畫的耶。;
+OPP: A purple crayon. Purple means serious. ; 紫色蠟筆。紫色代表很認真。;
+ME: Fine. Then I will draw a "door". ; 好。那我要在線上畫一扇門。;

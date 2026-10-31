@@ -1,0 +1,12 @@
+OPP: Merry Christmas! Open it! ; 聖誕快樂！打開啊！;
+ME: It's a pack of "tissues". ; 是一包衛生紙。;
+OPP: It's practical. You'll use it every day. ; 很實用啊，你每天都會用到。;
+ME: The limit was three hundred dollars. This cost "twenty". ; 金額上限是三百，這只要二十。;
+OPP: It's the thought that counts. ; 心意最重要。;
+ME: So you "thought" for about three seconds. ; 所以你大概想了三秒。;
+OPP: Hey, I wrapped it myself. ; 喂，我自己包的耶。;
+ME: With a "newspaper"? ; 用報紙包？;
+OPP: It's eco-friendly! ; 這樣很環保！;
+ME: Your "generosity" is truly "touching". ; 你的大方真是太感人了。;
+OPP: See? You're touched. Use a tissue. ; 看吧，你感動了，拿張衛生紙。;
+ME: I'll use all of them for my "tears" of disappointment. ; 我會全部拿來擦我失望的眼淚。;

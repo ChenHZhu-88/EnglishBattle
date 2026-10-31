@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Hey, what did you write for number five? ; 欸，第五題你寫什麼？;
+ME: Look at your "own" paper! ; 看你自己的考卷啦！;
+OPP: I am just stretching my neck. ; 我只是在伸展脖子。;
+ME: Your neck is very "long" today. ; 你今天的脖子很長喔。;
+OPP: Fine. I copied one answer. Just one. ; 好啦，我抄了一題，就一題。;
+ME: You copied my "name" too! ; 你連我的名字都抄了！;
+OPP: ...I thought it was part of the test. ; ……我以為那也是考題。;
+ME: Now the teacher has two of "me". ; 現在老師有兩個我了。;
+OPP: Is that bad? ; 這樣很糟嗎？;
+ME: Yes. And I got number five "wrong". ; 對，而且我第五題寫錯了。;
+OPP: What? Then I am wrong too! ; 什麼？那我也錯了！;
+ME: That is what you get, "copycat"! ; 這就是你的下場，學人精！;

@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: The moon landing was fake. Everyone knows that. ; 登月是假的，大家都知道。;
+ME: Your "evidence" is a "blurry" video from a random website. ; 你的證據是隨便一個網站上的模糊影片。;
+OPP: Then why is the flag waving? There's no wind on the moon! ; 那旗子為什麼在飄？月球上又沒有風！;
+ME: The flag had a "horizontal" rod. It's thoroughly "documented". ; 旗子有一根水平桿子，這有完整紀錄。;
+OPP: That's what they want you to believe. ; 那就是他們要你相信的。;
+ME: Your "skepticism" is "conveniently" selective. ; 你的懷疑精神選擇性得很方便。;
+OPP: Selective? I question everything. ; 選擇性？我什麼都懷疑。;
+ME: You "believed" a message saying lemons "cure" everything. ; 你相信一則說檸檬包治百病的訊息。;
+OPP: Lemons are very powerful. ; 檸檬很強大。;
+ME: And you "forwarded" it to "forty" relatives. ; 而且你還轉傳給四十個親戚。;
+OPP: Because I care about my family! ; 因為我關心我的家人！;
+ME: Then "please" stop "contaminating" the family group chat. ; 那拜託別再污染家族群組了。;

@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: What? Why are you staring at my desk? ; 幹嘛？你為什麼一直盯著我的桌子？;
+ME: That is my "eraser"! ; 那是我的橡皮擦！;
+OPP: No. This one is mine. I found it. ; 不是，這是我的，我撿到的。;
+ME: You found it in my "bag"! ; 你是在我書包裡撿到的！;
+OPP: Your bag was open. That means free. ; 你書包開著，就是免費的意思。;
+ME: That is not a "rule"! ; 才沒有這種規定！;
+OPP: Prove it is yours. ; 證明它是你的啊。;
+ME: It smells like "grape". ; 它是葡萄味的。;
+OPP: Lots of erasers smell like grape. ; 很多橡皮擦都是葡萄味的啊。;
+ME: It has my "name" on the back. ; 背面有我的名字。;
+OPP: ...Oh. You write so small. ; ……喔。你字寫好小。;
+ME: Give it back, you little "thief"! ; 還來啦，你這個小偷！;

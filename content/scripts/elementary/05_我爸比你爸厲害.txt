@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: My dad is the strongest man in the world. ; 我爸是全世界最強壯的人。;
+ME: My dad can lift a "car". ; 我爸可以舉起一台車。;
+OPP: My dad can lift two cars and a bus. ; 我爸可以舉兩台車加一台公車。;
+ME: My dad can "fly"! ; 我爸會飛！;
+OPP: No way. Show me his wings. ; 才怪，給我看他的翅膀。;
+ME: He flies a "plane". He is a pilot. ; 他開飛機飛，他是機長。;
+OPP: Well, my dad can eat ten hamburgers. ; 那我爸可以吃十個漢堡。;
+ME: That is why his belly is so "big". ; 難怪他肚子那麼大。;
+OPP: Hey! His belly is full of muscle! ; 喂！他的肚子裡都是肌肉！;
+ME: Muscle does not "shake" like jelly. ; 肌肉才不會像果凍一樣抖來抖去。;
+OPP: ...I will ask my dad to fight your dad! ; ……我要叫我爸跟你爸打一架！;
+ME: They are playing "cards" together right now. ; 他們現在正在一起打牌啦。;

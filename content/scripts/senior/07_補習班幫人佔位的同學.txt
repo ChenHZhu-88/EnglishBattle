@@ -1,0 +1,12 @@
+OPP: Sorry, this seat is taken. ; 抱歉，這位子有人了。;
+ME: There's only a "pencil" case on it. ; 上面只有一個鉛筆盒。;
+OPP: The pencil case is holding the seat for my friend. ; 鉛筆盒在幫我朋友佔位。;
+ME: You "reserved" five seats with five pencil cases. ; 你用五個鉛筆盒佔了五個位子。;
+OPP: My friends are on the way. ; 我朋友在路上了。;
+ME: Class started twenty minutes ago. They're not "coming". ; 二十分鐘前就上課了，他們不會來了。;
+OPP: They might be stuck in traffic. ; 他們可能塞車。;
+ME: All five of them? That's quite a "coincidence". ; 五個都塞？還真巧。;
+OPP: You can sit in the back. ; 你可以坐後面。;
+ME: I paid the same "tuition" as everyone else. ; 我繳的學費跟大家一樣。;
+OPP: Fine. Take the seat. But give the pencil case back. ; 好啦，坐吧，但鉛筆盒還我。;
+ME: Sure. It was a very "loyal" employee. ; 好啊，它是個很忠心的員工。;

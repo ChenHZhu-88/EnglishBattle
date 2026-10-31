@@ -1,0 +1,13 @@
+# 地獄：最終魔王，一句多個空格（每格 5 秒）
+OPP: Your argument has more holes than a fishing net. ; 你的論點漏洞比漁網還多。;
+ME: Your "metaphor" is as "predictable" as your opening. ; 你的比喻跟你的開場一樣好猜。;
+OPP: Predictable, perhaps. But undeniably effective. ; 也許好猜，但無可否認很有效。;
+ME: "Effectiveness" without "substance" is merely "theatrics". ; 沒有實質內容的效果只是作秀。;
+OPP: Substance? You haven't presented a single statistic. ; 實質內容？你一個數據都沒提出。;
+ME: Your statistics were "fabricated", "misinterpreted", or "outdated". ; 你的數據不是捏造、誤讀，就是過時。;
+OPP: That is a serious accusation. ; 這是很嚴重的指控。;
+ME: Your "source" was a "satirical" news website. ; 你的來源是一個諷刺新聞網站。;
+OPP: ...Satire often reveals deeper truths. ; ……諷刺常常揭示更深的真相。;
+ME: That's an "eloquent" way of "admitting" you were fooled. ; 這是承認你被騙的優雅說法。;
+OPP: Very well. I concede this round. ; 很好，這回合我認輸。;
+ME: Your "concession" is "graciously" "accepted". ; 你的認輸，本人優雅地接受了。;

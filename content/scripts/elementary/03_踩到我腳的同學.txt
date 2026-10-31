@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Why are you looking at me? ; 你幹嘛看我？;
+ME: You "stepped" on my foot! ; 你踩到我的腳了！;
+OPP: No, I did not. Your foot was in my way. ; 才沒有，是你的腳擋路。;
+ME: My foot was on the "floor"! ; 我的腳在地板上啊！;
+OPP: The floor is mine today. ; 今天地板是我的。;
+ME: You can't "buy" the floor! ; 你又不能買地板！;
+OPP: My mom can buy everything. ; 我媽什麼都買得起。;
+ME: Then ask her to buy you a "brain". ; 那叫她幫你買一顆腦袋。;
+OPP: I am telling the teacher! ; 我要跟老師講！;
+ME: Good. Tell her you hurt my "toe". ; 好啊，跟她說你弄痛我的腳趾頭。;
+OPP: ...Okay, sorry. Does it hurt? ; ……好啦，對不起。會痛嗎？;
+ME: Yes. You owe me one "candy". ; 會。你欠我一顆糖果。;

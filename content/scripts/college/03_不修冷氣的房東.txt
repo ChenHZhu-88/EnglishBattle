@@ -1,0 +1,12 @@
+OPP: The air conditioner is fine. Just open the window. ; 冷氣沒問題啊，開窗就好。;
+ME: It's thirty-eight degrees and the AC blows "hot" air. ; 現在三十八度，冷氣吹出來是熱風。;
+OPP: Hot air is still air. ; 熱風也是風。;
+ME: I've "reported" this problem four times since June. ; 我從六月到現在已經回報四次了。;
+OPP: I've been very busy. I was on vacation. ; 我很忙啊，我去度假了。;
+ME: I saw your vacation photos. Your hotel looked very "cool". ; 我看到你度假的照片了，你的飯店看起來很涼喔。;
+OPP: Look, a technician is expensive. ; 聽著，請師傅很貴。;
+ME: According to the "contract", repairs are your "responsibility". ; 根據合約，維修是你的責任。;
+OPP: Maybe you broke it. ; 說不定是你弄壞的。;
+ME: It was "manufactured" in nineteen ninety-eight. It broke itself. ; 它是 1998 年製造的，它是自己壞掉的。;
+OPP: Fine. I'll send someone next month. ; 好啦，下個月派人去。;
+ME: Next week, or I'll deduct it from the "rent". ; 下禮拜，不然我就從房租裡扣。;

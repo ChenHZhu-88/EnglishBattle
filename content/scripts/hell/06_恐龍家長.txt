@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: Why did my son get a C? He's a genius. ; 我兒子為什麼拿 C？他是天才。;
+ME: He "submitted" a blank page with a "drawing" of a dragon. ; 他交了一張白紙，上面只畫了一隻龍。;
+OPP: That's called creativity. You're crushing his talent. ; 那叫做創意，你在扼殺他的才華。;
+ME: It was a "chemistry" exam, not an art "competition". ; 那是化學考試，不是美術比賽。;
+OPP: In Finland, they don't even give grades. ; 在芬蘭，他們根本不打分數。;
+ME: Your "selective" knowledge of Finland is "fascinating". ; 你對芬蘭的選擇性了解真是令人著迷。;
+OPP: I pay taxes. I pay your salary. ; 我有繳稅，是我在付你薪水。;
+ME: Then you've "contributed" approximately three "dollars" to it. ; 那你大概貢獻了三塊錢。;
+OPP: I'll report you to the principal! ; 我要跟校長檢舉你！;
+ME: The principal "reviewed" the paper and "suggested" a D. ; 校長看過考卷，建議給 D。;
+OPP: ...A D? ; ……D？;
+ME: I "generously" "negotiated" it up to a C. You're welcome. ; 是我大方地幫他爭取到 C 的。不客氣。;
