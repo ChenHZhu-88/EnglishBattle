@@ -52,6 +52,11 @@ def settings():
                 current_user.theme = theme
                 db.session.commit()
                 flash(f"已切換為「{THEMES[theme]}」主題", "ok")
+        elif action == "translator":
+            current_user.translator = "1" in request.form.getlist("translator")
+            db.session.commit()
+            flash("翻譯蒟蒻已開啟：單人模式會顯示對手的中文翻譯，破關 EXP 打六折" if current_user.translator
+                  else "翻譯蒟蒻已關閉", "ok")
         elif action == "nickname":
             nick = request.form.get("nickname", "").strip()
             err = validate_nickname(nick)
@@ -74,4 +79,5 @@ def settings():
                 db.session.commit()
                 flash("密碼已更新", "ok")
         return redirect(url_for("main.settings"))
-    return render_template("settings.html", themes=THEMES)
+    return render_template("settings.html", themes=THEMES,
+                           translator_pct=int(current_app.config["TRANSLATOR_EXP_RATIO"] * 100))

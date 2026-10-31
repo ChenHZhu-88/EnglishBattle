@@ -69,6 +69,10 @@ tests/               整合測試：python -m pytest -q
 
 ## 上線部署建議
 
-- 單一程序即可（房間狀態在記憶體）：`SOCKETIO_ASYNC_MODE=threading python run.py`，前面用 Nginx 反向代理並開 WebSocket（`proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade";`）
+- **Render**：Start Command 用 `gunicorn -w 1 --threads 100 -b 0.0.0.0:$PORT run:app`
+  - `-w 1` 一定要是 1（房間狀態在記憶體，多個 worker 會互相看不到房間）
+  - 不要設 `FLASK_DEBUG=1`；在 Render 上（有 `RENDER` 環境變數）預設就會關閉 debug
+  - 免費方案閒置會休眠、重新部署會重啟：正在進行的房間會消失，測試多人時避免中途 push 觸發自動部署
+- 其他主機：單一程序即可（房間狀態在記憶體）：`SOCKETIO_ASYNC_MODE=threading python run.py`，前面用 Nginx 反向代理並開 WebSocket（`proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade";`）
 - 要多程序擴充時，需要把房間狀態改放 Redis 並設定 Socket.IO message_queue
 - 資料庫可換 PostgreSQL：`.env` 設 `DATABASE_URL`

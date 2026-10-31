@@ -63,6 +63,8 @@ class Config:
     TOPIC_MAX_CHARS = 30
     DISCONNECT_GRACE = 15          # 斷線幾秒後才視為離開（重新整理頁面不會被判離開）
     DANMAKU_PER_SECOND = 2
+    SOCKET_PING_INTERVAL = 20      # 秒：多久確認一次連線還活著
+    SOCKET_PING_TIMEOUT = 30       # 秒：多久沒回應才算斷線
 
     # ---- EXP ----
     EXP_MULTI_WIN_BASE = 100
@@ -73,6 +75,7 @@ class Config:
     EXP_JUDGE_VOTE = 10
     EXP_SINGLE_FIRST = {"elementary": 10, "junior": 15, "senior": 20, "college": 30, "hell": 50}
     EXP_SINGLE_REPEAT_RATIO = 0.2
+    TRANSLATOR_EXP_RATIO = 0.6     # 開翻譯蒟蒻破關，EXP 打六折
 
     WTF_CSRF_TIME_LIMIT = None
 

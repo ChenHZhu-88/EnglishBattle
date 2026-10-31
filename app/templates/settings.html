@@ -20,6 +20,19 @@
     </form>
   </div>
   <div class="card stack">
+    <h2>翻譯蒟蒻 <span class="small muted">（僅單人模式）</span></h2>
+    <form method="post" class="stack" id="translatorForm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="translator">
+      <input type="hidden" name="translator" value="0">
+      <label class="switch-row">
+        <input type="checkbox" class="switch" name="translator" id="translator" value="1" {{ 'checked' if current_user.translator }} onchange="this.form.requestSubmit()">
+        <span><b>顯示對手說的話的中文翻譯</b><br><span class="small muted">看不懂對手在嗆什麼時可以打開。開啟時單人破關的 EXP 只拿 {{ translator_pct }}%（打 {{ (translator_pct / 10)|round|int }} 折）。設定在每一局開始時套用。</span></span>
+      </label>
+      <noscript><button class="btn" type="submit">儲存</button></noscript>
+    </form>
+  </div>
+  <div class="card stack">
     <h2>暱稱</h2>
     <form method="post" class="row">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

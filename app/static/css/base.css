@@ -141,6 +141,7 @@ table.table{width:100%;border-collapse:collapse;font-size:14px}
    聊天室（單人 / 多人共用）
    ============================================================ */
 body.fullscreen{overflow:hidden}
+@supports (height:100dvh){body.fullscreen{height:100dvh}}  /* 手機瀏覽器網址列收合時高度才會對 */
 .chat-app{position:relative;display:flex;flex-direction:column;height:100%;max-width:760px;margin:0 auto;background:var(--chat-bg);background-image:var(--chat-pattern,none);background-size:var(--chat-pattern-size,auto);border-left:var(--chat-side-border,none);border-right:var(--chat-side-border,none)}
 .chat-head{
   display:flex;align-items:center;gap:10px;background:var(--head-bg);color:var(--head-text);
@@ -259,6 +260,29 @@ body.fullscreen{overflow:hidden}
 .win-burst .rays{animation:spin 6s linear infinite;transform-origin:50% 50%}
 .expbox{display:grid;gap:6px;width:100%;font-size:14px}
 
+/* 結束畫面在矮螢幕（筆電）上要能捲動，按鈕不能被切掉 */
+.overlay{display:flex;overflow-y:auto;overscroll-behavior:contain}
+.overlay .panel{margin:auto}
+@media (max-height:760px){
+  .overlay{padding:12px}
+  .overlay .panel{gap:10px;padding:18px 18px}
+  .overlay .react{width:min(130px,36vw)}
+  .overlay .react-gif{max-height:130px}
+  .overlay .headline{font-size:36px}
+}
+.anykey{display:none}
+@media (hover:hover) and (pointer:fine){.anykey{display:block;margin-top:-4px}}
+
+/* 翻譯蒟蒻 */
+.zh-tr{font-size:13px;line-height:1.4;padding:2px 4px 0;color:var(--chat-name);opacity:.95;animation:fade .4s}
+.zh-tr::before{content:"譯｜";font-weight:900;opacity:.7}
+.sys.translator-on{background:var(--primary);color:var(--on-primary)}
+.switch-row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;margin:2px 0 0;border-radius:999px;background:var(--surface-2);border:var(--border-w) solid var(--outline);position:relative;cursor:pointer;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:calc(30px - 4px - var(--border-w) * 2);height:calc(30px - 4px - var(--border-w) * 2);border-radius:50%;background:var(--text);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.switch:checked{background:var(--primary)}
+.switch:checked::after{transform:translateX(22px);background:var(--on-primary)}
+
 /* 勝負動圖 / 內建動畫 */
 .overlay .react{width:min(200px,60vw);display:grid;place-items:center;animation:react-in .55s cubic-bezier(.2,1.5,.4,1) both}
 .react-gif{width:100%;max-height:200px;object-fit:contain;border-radius:var(--radius-sm);border:var(--border-w) solid var(--outline);background:var(--surface-2)}
@@ -320,11 +344,53 @@ body.fullscreen{overflow:hidden}
 /* 彈幕 */
 .danmaku-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .dm{paint-order:stroke fill;position:absolute;left:100%;white-space:nowrap;font-weight:900;font-size:20px;color:var(--dm-color,#fff);-webkit-text-stroke:var(--dm-stroke,1px #000);text-shadow:var(--dm-shadow,0 2px 0 #000);animation:fly 5s linear forwards}
-.judge-bar{display:flex;gap:8px;overflow-x:auto;padding:8px max(12px,env(safe-area-inset-left));background:var(--answer-bg);border-top:1px solid var(--border)}
-.judge-bar .btn{flex:none}
+/* 評審彈幕按鈕：固定兩排，按鈕多時左右滑 */
+.judge-bar{
+  display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);gap:6px;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:var(--answer-bg);border-top:1px solid var(--border);
+}
+.judge-bar::-webkit-scrollbar{display:none}
+.judge-bar .btn{min-height:40px;padding:0 8px;font-size:14px;white-space:nowrap}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote-grid .btn{min-width:0}
+.vote-grid .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 對戰資訊收縮選單（手機）；電腦版改看右側欄 */
+.room-info{position:relative;z-index:8;flex:none;background:var(--aura-bg);color:var(--aura-text);border-bottom:var(--aura-border,1px solid var(--border))}
+.room-info summary{
+  list-style:none;display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer;font-weight:900;font-size:13px;
+  padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;
+}
+.room-info summary::-webkit-details-marker{display:none}
+.ri-p{flex:1;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ri-p > span{overflow:hidden;text-overflow:ellipsis}
+.ri-p.chal{justify-content:flex-end}
+.ri-p img{width:22px;height:22px;flex:none}
+.ri-p.turn > span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.ri-turn{font-style:normal;animation:blink .8s steps(2) infinite}
+.ri-vs{flex:none;font-family:var(--font-display);font-size:16px}
+.ri-meta{flex:none;display:flex;align-items:center;gap:2px;font-size:12px;opacity:.9}
+.ri-meta .chev{transition:transform .2s}
+.room-info[open] .chev{transform:rotate(180deg)}
+.room-info-body{
+  position:absolute;left:0;right:0;top:100%;max-height:min(62vh,440px);overflow-y:auto;overscroll-behavior:contain;
+  padding:12px max(12px,env(safe-area-inset-right)) 14px max(12px,env(safe-area-inset-left));
+  background:var(--bg);color:var(--text);border-bottom:var(--border-w) solid var(--outline);box-shadow:0 14px 30px rgba(0,0,0,.25);
+  animation:ri-drop .2s ease-out;
+}
+@media (min-width:1024px){
+  .room-info summary{cursor:default}
+  .ri-meta .chev,.room-info-body{display:none}
+}
+.conn-banner{flex:none;text-align:center;font-size:13px;font-weight:900;padding:6px 12px;background:var(--danger);color:#fff;animation:blink 1s steps(2) infinite}
+.chat-app.offline .answer button,.chat-app.offline .judge-bar .btn{opacity:.5}
+@keyframes ri-drop{from{opacity:0;transform:translateY(-8px)}}
 
 /* 多人房間側欄 */
-.room-wrap{display:grid;height:100%;grid-template-columns:1fr}
+.room-wrap{display:grid;height:100%;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+/* 重要：聊天室高度要被鎖在螢幕內，否則訊息一多，底下的輸入框/彈幕列會被擠出畫面（手機上大約第 5、6 句） */
+.room-wrap > .chat-app{height:100%;min-height:0}
 .room-side{display:none}
 @media (min-width:1024px){
   .room-wrap{grid-template-columns:minmax(0,1fr) 300px;max-width:1120px;margin:0 auto}

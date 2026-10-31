@@ -57,6 +57,8 @@ class RoomState:
         self.ended_at = None
         self.created_at = time.time()
         self.danmaku_log = {}      # user_id -> deque[timestamps]
+        self.rev = 0               # 狀態版本號：每次廣播 +1，前端用來發現自己漏收了更新
+        self.sent_cids = {}        # user_id -> 最後一次成功送出的 client_id（重送時不會重複發言）
 
     def players(self):
         return [u for u in (self.host_id, self.challenger_id) if u]
@@ -154,7 +156,7 @@ class RoomManager:
     def snapshot(self, st):
         now = time.time()
         return {
-            "code": st.code, "status": st.status, "status_name": STATUS_NAMES[st.status],
+            "code": st.code, "rev": st.rev, "status": st.status, "status_name": STATUS_NAMES[st.status],
             "topic": st.topic, "is_invite": st.is_invite,
             "host": _brief(st.host_id), "challenger": _brief(st.challenger_id),
             "judges": [_brief(j) for j in st.judges],
@@ -170,7 +172,16 @@ class RoomManager:
         }
 
     def broadcast(self, st):
+        st.rev += 1
         socketio.emit("room_state", self.snapshot(st), to=f"room:{st.code}")
+
+    def sync(self, uid, code):
+        """前端定期來對時：回傳最新狀態（只有房間成員可以拿）。"""
+        with self.lock:
+            st = self.rooms.get(code)
+            if not st or st.role_of(uid) is None:
+                return None
+            return self.snapshot(st)
 
     # ================= 建房 / 加入 =================
     def _new_code(self):
@@ -288,9 +299,11 @@ class RoomManager:
             self.broadcast(st)
             return None
 
-    def send_line(self, uid, code, text, auto=False):
+    def send_line(self, uid, code, text, auto=False, cid=None):
         with self.lock:
             st = self.rooms.get(code)
+            if cid and st and st.sent_cids.get(uid) == cid:
+                return None  # 同一句話因為網路重送了第二次：當作成功，不重複發言
             if not st or st.status != "battle":
                 return "現在不能發言"
             if st.turn_user != uid:
@@ -310,6 +323,8 @@ class RoomManager:
             line = {"id": msg.id, "sender_id": uid, "text": filtered, "seq": st.seq, "auto": auto,
                     "masked": filtered != text}
             st.lines.append(line)
+            if cid:
+                st.sent_cids[uid] = cid
             socketio.emit("new_line", line, to=f"room:{st.code}")
             if st.seq >= cfg("MULTI_LINES_PER_SIDE") * 2:
                 st.status = "voting"
@@ -510,33 +525,50 @@ class RoomManager:
             return st, None
 
     # ================= 計時器 =================
+    def _safe(self, what, fn, *args):
+        try:
+            fn(*args)
+        except Exception:  # noqa: BLE001
+            db.session.rollback()
+            current_app.logger.exception("ticker: %s 失敗", what)
+
     def tick(self):
         now = time.time()
+        self.last_tick = now
         with self.lock:
             for (uid, code), t in list(self.pending_leave.items()):
                 if now - t >= cfg("DISCONNECT_GRACE"):
                     self.pending_leave.pop((uid, code), None)
                     if not self._in_room_socket(uid, code):
-                        self.leave(uid, code, explicit=False)
+                        self._safe(f"離線處理 {code}", self.leave, uid, code, False)
             for st in list(self.rooms.values()):
                 if st.status == "battle" and st.turn_deadline and now >= st.turn_deadline:
-                    self.send_line(st.turn_user, st.code, None, auto=True)
+                    self._safe(f"逾時自動發言 {st.code}", self.send_line, st.turn_user, st.code, None, True)
                 elif st.status == "voting" and st.vote_deadline and now >= st.vote_deadline:
-                    self._finalize(st)
-                    self.broadcast(st)
+                    self._safe(f"投票結算 {st.code}", self._finalize_and_broadcast, st)
                 elif st.status in ("waiting_opponent", "waiting_judges") and now - st.created_at > 3600:
-                    self._cancel(st, "等待太久，房間自動解散")
+                    self._safe(f"自動解散 {st.code}", self._cancel, st, "等待太久，房間自動解散")
                 elif st.ended_at and now - st.ended_at > 900:
                     self.rooms.pop(st.code, None)
             for iid, inv in list(self.invites.items()):
                 if inv["expires"] < now:
                     self.invites.pop(iid, None)
 
+    def _finalize_and_broadcast(self, st):
+        self._finalize(st)
+        self.broadcast(st)
+
+    last_tick = 0.0
+
     def start_ticker(self, app):
+        """啟動每秒計時器；如果計時器執行緒掛了（超過 10 秒沒心跳），下次有人連線時會自動重啟。"""
         with self.lock:
-            if self._ticker_started:
+            if self._ticker_started and time.time() - self.last_tick < 10:
                 return
+            if self._ticker_started:
+                app.logger.warning("ticker 超過 10 秒沒有心跳，重新啟動")
             self._ticker_started = True
+            self.last_tick = time.time()
 
         def loop():
             while True:

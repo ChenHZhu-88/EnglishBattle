@@ -7,3 +7,4 @@ Flask-Mail>=0.10
 simple-websocket>=1.0
 python-dotenv>=1.0
 itsdangerous>=2.1
+gunicorn>=23.0  # 上線用（Render）：gunicorn -w 1 --threads 100 run:app

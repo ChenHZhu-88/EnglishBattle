@@ -102,7 +102,8 @@ def play(run_id):
         return redirect(url_for("single.review", run_id=run.id))
     return render_template("single/play.html", run=run, opp_name=script_title(run.script_file),
                            diff_name=DIFF_NAMES.get(run.difficulty, ""),
-                           aura=run.state.get("aura", 50),
+                           aura=run.state.get("aura", 50), translator=run.state.get("translator", False),
+                           translator_pct=int(current_app.config["TRANSLATOR_EXP_RATIO"] * 100),
                            aura_max=current_app.config["AURA_MAX"])
 
 

@@ -4,6 +4,10 @@
 <div class="stack">
   <div class="spread"><h1 style="margin:0">選難度</h1><a class="btn ghost small" href="{{ url_for('single.progress') }}">破關紀錄</a></div>
   <p class="muted" style="margin:0">系統會優先抽你還沒破過的腳本。每個空格 5 秒（超過 4 個字母的長單字，每多一個字母多 0.5 秒），越快答對殺氣值加越多；殺氣值歸零就輸了。</p>
+  <div class="row small">
+    <span class="pill {{ 'warn' if current_user.translator else '' }}">翻譯蒟蒻：{{ '開啟（EXP 打六折）' if current_user.translator else '關閉' }}</span>
+    <a href="{{ url_for('main.settings') }}#translatorForm">到設定切換</a>
+  </div>
   <div class="grid-3">
     {% for d in diffs %}
     <form method="post" action="{{ url_for('single.start') }}" class="card diff-card {{ d.key }}">

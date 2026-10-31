@@ -21,7 +21,9 @@ def create_app(config_class=Config):
     login_manager.login_view = "auth.login"
     login_manager.login_message = "請先登入"
     async_mode = os.environ.get("SOCKETIO_ASYNC_MODE", "threading")
-    socketio.init_app(app, async_mode=async_mode, manage_session=False)
+    # ping 間隔放寬一點：手機網路不穩、切 App 時比較不會被誤判斷線
+    socketio.init_app(app, async_mode=async_mode, manage_session=False,
+                      ping_interval=app.config["SOCKET_PING_INTERVAL"], ping_timeout=app.config["SOCKET_PING_TIMEOUT"])
 
     from .services.content_store import ContentStore
     app.extensions["content"] = ContentStore(app.config["CONTENT_DIR"])
@@ -58,10 +60,8 @@ def create_app(config_class=Config):
         """靜態檔網址自動加上 ?v=修改時間，改了 JS/CSS 瀏覽器就會抓新的。"""
         if endpoint == "static" and "filename" in values and "v" not in values:
             path = os.path.join(app.static_folder, values["filename"])
-            try:
-                values["v"] = int(os.stat(path).st_mtime)
-            except OSError:
-                pass
+            if os.path.isfile(path):  # 資料夾網址（例如 img/badges/）不能加，否則會變成 badges/?v=123rookie.svg
+                values["v"] = int(os.path.getmtime(path))
 
     from .services import leveling
 
@@ -93,6 +93,7 @@ def create_app(config_class=Config):
 
     with app.app_context():
         db.create_all()
+        _add_missing_columns()
         # 已移除的主題（例如霓虹競技場）一律改回預設的漫畫主題
         User.query.filter(User.theme.notin_(list(THEMES))).update({"theme": "comic"}, synchronize_session=False)
         db.session.commit()
@@ -122,3 +123,18 @@ def create_app(config_class=Config):
         click.echo("資料表已建立")
 
     return app
+
+
+def _add_missing_columns():
+    """簡易升級：舊資料庫缺少的新欄位自動補上（db.create_all 不會幫既有的表加欄位）。"""
+    from sqlalchemy import inspect, text
+    wanted = {"users": {"translator": "BOOLEAN NOT NULL DEFAULT FALSE"}}
+    insp = inspect(db.engine)
+    for table, cols in wanted.items():
+        if not insp.has_table(table):
+            continue
+        have = {c["name"] for c in insp.get_columns(table)}
+        for name, ddl in cols.items():
+            if name not in have:
+                with db.engine.begin() as conn:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))

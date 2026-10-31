@@ -20,6 +20,37 @@
   const myRole = () => !S ? R.role : S.host?.id === ME.id ? 'host' : S.challenger?.id === ME.id ? 'challenger' : 'judge';
 
   // ---------- 連線 ----------
+  // 套用伺服器狀態：舊版本（rev 比較小）的直接丟掉，避免畫面倒退
+  function apply(s) {
+    if (!s) return;
+    if (S && s.code === S.code && typeof s.rev === 'number' && s.rev < S.rev) return;
+    S = s;
+    render();
+  }
+
+  // 定期對時：就算漏收了某一次廣播，最多幾秒內也會自己補上，不會卡住
+  let syncing = false;
+  function sync() {
+    if (syncing || !socket.connected) return;
+    syncing = true;
+    socket.timeout(6000).emit('sync', { code: R.code }, (err, res) => {
+      syncing = false;
+      if (err) return;
+      if (res && res.ok) apply(res.state);
+    });
+  }
+  setInterval(() => { if (!document.hidden) sync(); }, 8000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  window.addEventListener('online', sync);
+
+  let wasOffline = false;
+  function setOnline(on) {
+    $('connBanner').hidden = on;
+    $('app').classList.toggle('offline', !on);
+    if (on && wasOffline) App.toast('已重新連線');
+    wasOffline = !on;
+  }
+
   function join() {
     socket.emit('join_room', { code: R.code }, res => {
       if (!res || !res.ok) {
@@ -32,11 +63,12 @@
       if (S) renderPanel();
     });
   }
-  socket.on('connect', join);
+  socket.on('connect', () => { setOnline(true); join(); });
   if (socket.connected) join();
-  socket.on('disconnect', () => App.toast('連線中斷，重新連線中…'));
+  socket.on('disconnect', () => setOnline(false));
+  socket.io.on('reconnect_attempt', () => setOnline(false));
 
-  socket.on('room_state', s => { S = s; render(); });
+  socket.on('room_state', apply);
   socket.on('new_line', addLine);
   socket.on('danmaku_fx', d => flyDanmaku(d.text, d.by));
   socket.on('vote_result', () => {});
@@ -47,8 +79,7 @@
     $('statusName').textContent = S.status_name;
     $('judgeCount').textContent = `評審 ${S.judges.length}/${S.judges_max}`;
     $('seqText').textContent = S.status === 'battle' || S.status === 'voting' ? `第 ${Math.min(S.seq + (S.status === 'battle' ? 1 : 0), S.total_lines)}/${S.total_lines} 句` : `房號 ${S.code}`;
-    $('hostName').innerHTML = S.host ? `${badge(S.host)} ${esc(S.host.name)}${S.turn_user === S.host.id ? ' ◀' : ''}` : '';
-    $('chalName').innerHTML = S.challenger ? `${S.turn_user === S.challenger.id ? '▶ ' : ''}${esc(S.challenger.name)} ${badge(S.challenger)}` : '等待挑戰者';
+    renderInfo();
     if (!chat.childElementCount) {
       sys(`房間 ${S.code} · 主題「${S.topic}」。雙方各 ${S.total_lines / 2} 句，每句 60 秒，只能用英文！`);
     }
@@ -136,9 +167,9 @@
         html = judgeBar + (voted
           ? `<div class="answer"><div class="wait">已投票，等待其他評審（${S.voted_ids.length}/${S.judges.length}）</div></div>`
           : `<div class="answer"><div class="hint">誰吵贏了？投下你神聖的一票</div>
-              <div class="grid-2" style="gap:10px">
-                <button class="btn vote-btn" type="button" data-v="${S.host.id}">${esc(S.host.name)}</button>
-                <button class="btn alt vote-btn" type="button" data-v="${S.challenger.id}">${esc(S.challenger.name)}</button>
+              <div class="vote-grid">
+                <button class="btn vote-btn" type="button" data-v="${S.host.id}"><span>${esc(S.host.name)}</span></button>
+                <button class="btn alt vote-btn" type="button" data-v="${S.challenger.id}"><span>${esc(S.challenger.name)}</span></button>
               </div></div>`);
       } else {
         html = `<div class="answer"><div class="wait">評審投票中…（${S.voted_ids.length}/${S.judges.length}）</div></div>`;
@@ -158,16 +189,36 @@
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
       });
+      const sendBtn = form.querySelector('button[type=submit]');
+      let sending = false;
       form.addEventListener('submit', e => {
         e.preventDefault();
+        if (sending) return;
         const text = input.value.trim();
         if (!text) return;
         if (/[　-〿㐀-鿿＀-￯]/.test(text)) { App.toast('English only! 只能用英文嗆'); return; }
-        socket.emit('send_line', { code: R.code, text }, res => {
-          if (res && res.ok) { draft = ''; }
-          else App.toast((res && res.error) || '送出失敗');
-        });
+        const cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        sending = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = '送出中…';
+        const done = () => { sending = false; sendBtn.disabled = false; sendBtn.textContent = '送出'; };
+        const attempt = n => {
+          socket.timeout(8000).emit('send_line', { code: R.code, text, cid }, (err, res) => {
+            if (err) {
+              if (n < 2) { App.toast('連線不穩，重新送出中…'); return attempt(n + 1); }
+              App.toast('送不出去，請檢查網路後再按一次');
+              done(); sync();
+              return;
+            }
+            if (res && res.ok) { draft = ''; input.value = ''; }
+            else { App.toast((res && res.error) || '送出失敗'); sync(); }
+            done();
+          });
+        };
+        attempt(0);
       });
+      // 手機鍵盤跳出來時，把輸入框捲到看得到的地方
+      input.addEventListener('focus', () => setTimeout(() => input.scrollIntoView({ block: 'nearest' }), 300));
       input.focus({ preventScroll: true });
     }
     const start = $('startBtn');
@@ -185,9 +236,10 @@
     }));
   }
 
-  function renderSide() {
+  // 對戰資訊：手機上是可以收合的下拉選單，電腦上同樣內容放在右側欄
+  function infoHTML() {
     const p = u => u ? `<div class="side"><img src="${R.badgeBase}${u.badge}.svg" alt="" width="44" height="44"><b>${esc(u.name)}</b><span class="small muted">Lv.${u.level} ${esc(u.title)}</span></div>` : '<div class="side"><b class="muted">等待中</b></div>';
-    side.innerHTML = `
+    return `
       <div class="stack">
         <div class="card stack" style="padding:14px">
           <div class="small muted">主題</div><b>${esc(S.topic)}</b>
@@ -198,9 +250,20 @@
           <ul class="judge-list">${S.judges.map(j => `<li><span class="dot ${S.online.includes(j.id) ? 'on' : ''}"></span><img src="${R.badgeBase}${j.badge}.svg" alt="">${esc(j.name)}${S.voted_ids.includes(j.id) ? ' <span class="pill ok">已投</span>' : ''}</li>`).join('') || '<li class="muted small">還沒有評審</li>'}</ul>
           <div class="small muted">至少 ${S.judges_min} 位評審才能開始，評審由系統隨機分配。</div>
         </div>
-        <div class="small muted">房號 ${S.code}</div>
+        <div class="small muted">房號 ${S.code} · 雙方各 ${S.total_lines / 2} 句、每句 60 秒、只能用英文</div>
       </div>`;
   }
+  function renderSide() { side.innerHTML = infoHTML(); }
+  function renderInfo() {
+    const who = (u, turn, right) => u
+      ? `<span class="ri-p${right ? ' chal' : ''}${turn ? ' turn' : ''}">${right && turn ? '<i class="ri-turn">▶</i>' : ''}${right ? '' : badge(u)}<span>${esc(u.name)}</span>${right ? badge(u) : ''}${!right && turn ? '<i class="ri-turn">◀</i>' : ''}</span>`
+      : `<span class="ri-p${right ? ' chal' : ''}"><span class="muted">等待挑戰者</span></span>`;
+    $('roomInfoSum').innerHTML = `${who(S.host, S.turn_user && S.turn_user === S.host?.id, false)}<b class="ri-vs">VS</b>${who(S.challenger, S.turn_user && S.turn_user === S.challenger?.id, true)}
+      <span class="ri-meta"><span class="num">評審 ${S.judges.length}</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+    $('roomInfoBody').innerHTML = infoHTML();
+  }
+  // 點選單外面就收起來
+  document.addEventListener('click', e => { const d = $('roomInfo'); if (d.open && !d.contains(e.target)) d.open = false; });
 
   // ---------- 計時 ----------
   function startTimer(t, left) {

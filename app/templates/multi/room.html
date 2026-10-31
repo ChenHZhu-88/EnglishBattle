@@ -12,11 +12,11 @@
         <span id="timerNum">–</span>
       </div>
     </header>
-    <div class="aura" style="justify-content:space-between">
-      <span id="hostName" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
-      <span>VS</span>
-      <span id="chalName" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right"></span>
-    </div>
+    <details class="room-info" id="roomInfo">
+      <summary id="roomInfoSum" aria-label="對戰資訊（點一下展開）"></summary>
+      <div class="room-info-body" id="roomInfoBody"></div>
+    </details>
+    <div class="conn-banner" id="connBanner" role="status" hidden>連線中斷，重新連線中…</div>
     <div class="chat-body" id="chat" aria-live="polite"></div>
     <div class="danmaku-layer" id="dmLayer" aria-hidden="true"></div>
     <div id="panel"></div>

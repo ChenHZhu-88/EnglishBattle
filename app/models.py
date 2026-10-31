@@ -28,6 +28,7 @@ class User(UserMixin, db.Model):
     level = db.Column(db.Integer, default=1, nullable=False)
     exp = db.Column(db.Integer, default=0, nullable=False)  # 累計總 EXP
     theme = db.Column(db.String(16), default="comic", nullable=False)
+    translator = db.Column(db.Boolean, default=False, nullable=False)  # 翻譯蒟蒻：單人模式顯示對手中文，EXP 打折
     last_mail_sent = db.Column(db.DateTime)
     created_at = db.Column(db.DateTime, default=utcnow)
 

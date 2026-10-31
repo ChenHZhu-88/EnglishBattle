@@ -277,3 +277,106 @@ def test_titles_page_and_endings(app):
     r = c.post("/single/start", data={"difficulty": "senior"})
     html = c.get(r.headers["Location"]).get_data(as_text=True)
     assert "dance-cat" in html and "confetti" in html  # 沒放 win.gif 時用內建跳舞貓
+
+
+def test_multiplayer_connection_resilience(app):
+    """連線品質：對時、重送不重複發言、事件出錯一定有回覆、計時器掛掉會自動重啟。"""
+    manager.rooms.clear()  # 前面測試留下的等待中房間會搶走評審，先清掉
+    manager.user_room.clear()
+    clients = {n: register_and_login(app, f"{n}@rz.com", n) for n in ["rh", "rc", "rj1", "rj2", "rj3"]}
+    r = clients["rh"].post("/multi/create", data={"topic": "網路很爛怎麼辦"})
+    code = r.headers["Location"].split("/")[-1]
+    clients["rc"].post(f"/multi/join/{code}")
+    for j in ["rj1", "rj2", "rj3"]:
+        clients[j].post("/multi/judge")
+    socks = {n: socketio.test_client(app, flask_test_client=c) for n, c in clients.items()}
+    for s in socks.values():
+        assert s.emit("join_room", {"code": code}, callback=True)["ok"]
+    host, chal = socks["rh"], socks["rc"]
+    assert host.emit("start_battle", {"code": code}, callback=True)["ok"]
+    # 對時：拿得到最新狀態，rev 會一直往上加
+    s1 = chal.emit("sync", {"code": code}, callback=True)
+    assert s1["ok"] and s1["state"]["status"] == "battle"
+    # 同一句話重送兩次（同一個 cid）→ 只算一句
+    assert host.emit("send_line", {"code": code, "text": "Hello there", "cid": "abc1"}, callback=True)["ok"]
+    assert host.emit("send_line", {"code": code, "text": "Hello there", "cid": "abc1"}, callback=True)["ok"]
+    st = manager.get(code)
+    assert st.seq == 1 and st.turn_user == st.challenger_id
+    s2 = chal.emit("sync", {"code": code}, callback=True)
+    assert s2["state"]["rev"] > s1["state"]["rev"] and len(s2["state"]["lines"]) == 1
+    # 不是成員不能對時
+    outsider = register_and_login(app, "out@rz.com", "路人")
+    so = socketio.test_client(app, flask_test_client=outsider)
+    assert not so.emit("sync", {"code": code}, callback=True)["ok"]
+    # 伺服器內部出錯時，前端一定拿得到錯誤回覆（不會乾等卡住）
+    orig = manager.send_line
+    manager.send_line = lambda *a, **k: 1 / 0
+    try:
+        res = chal.emit("send_line", {"code": code, "text": "Boom", "cid": "x"}, callback=True)
+        assert res["ok"] is False and res["error"]
+    finally:
+        manager.send_line = orig
+    assert chal.emit("send_line", {"code": code, "text": "Still works", "cid": "x2"}, callback=True)["ok"]
+    # 計時器：某一間房出錯不會影響其他房間；心跳停太久會重啟
+    with app.app_context():
+        manager.tick()
+    manager.last_tick = 0
+    manager.start_ticker(app)
+    assert manager.last_tick > 0
+    for s in list(socks.values()) + [so]:
+        if s.is_connected():
+            s.disconnect()
+
+
+def test_translator_option(app):
+    """翻譯蒟蒻：預設關閉；打開後對手的話附中文，破關 EXP 打六折。"""
+    c = register_and_login(app, "tr@x.com", "看不懂")
+    with app.app_context():
+        assert User.query.filter_by(email="tr@x.com").first().translator is False
+    c.post("/settings", data={"action": "translator", "translator": ["0", "1"]})
+    with app.app_context():
+        assert User.query.filter_by(email="tr@x.com").first().translator is True
+    assert "翻譯蒟蒻開啟中" in c.get(c.post("/single/start", data={"difficulty": "college"}).headers["Location"]).get_data(as_text=True)
+    # 新開一局，抓對手的話確認有中文
+    r = c.post("/single/start", data={"difficulty": "elementary"})
+    run_id = int(r.headers["Location"].split("/")[-1])
+    saw_zh = False
+    for _ in range(100):
+        step = c.post(f"/api/single/{run_id}/next").get_json()
+        if step["type"] == "opp":
+            saw_zh = saw_zh or bool(step.get("zh"))
+        elif step["type"] == "prompt":
+            with app.app_context():
+                run = db.session.get(SingleRun, run_id)
+                line = run.state["lines"][run.state["pending"]["line"]]
+            res = c.post(f"/api/single/{run_id}/answer", json={"answers": line["blanks"]}).get_json()
+            if res.get("end"):
+                step = res["end"]
+        if step["type"] == "end" or step.get("result") in ("win", "lose"):
+            break
+    assert saw_zh
+    assert step["result"] == "win" and step["exp"]["translator"] and step["exp"]["gained"] == 6  # 10 × 0.6
+    # 關掉
+    c.post("/settings", data={"action": "translator", "translator": "0"})
+    with app.app_context():
+        assert User.query.filter_by(email="tr@x.com").first().translator is False
+
+
+def test_add_missing_columns_on_old_db(tmp_path):
+    """舊資料庫（沒有 translator 欄位）啟動時會自動補欄位。"""
+    import sqlite3
+    from config import TestConfig as TC
+    path = tmp_path / "old.db"
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, public_no INTEGER NOT NULL, email VARCHAR(255) NOT NULL, "
+                "password_hash VARCHAR(255) NOT NULL, nickname VARCHAR(32) NOT NULL, is_verified BOOLEAN NOT NULL, "
+                "is_admin BOOLEAN NOT NULL, is_banned BOOLEAN NOT NULL, banned_reason VARCHAR(255), level INTEGER NOT NULL, "
+                "exp INTEGER NOT NULL, theme VARCHAR(16) NOT NULL, last_mail_sent DATETIME, created_at DATETIME)")
+    con.execute("INSERT INTO users VALUES (1, 123456, 'old@x.com', '', '老玩家', 1, 0, 0, NULL, 1, 0, 'comic', NULL, NULL)")
+    con.commit(); con.close()
+
+    class OldDB(TC):
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{path}"
+    a = create_app(OldDB)
+    with a.app_context():
+        assert db.session.get(User, 1).translator is False

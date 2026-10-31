@@ -1,4 +1,6 @@
 """Socket.IO 事件。"""
+import functools
+
 from flask import current_app, request
 from flask_login import current_user
 from flask_socketio import emit, join_room, leave_room
@@ -8,6 +10,19 @@ from ..models import Friendship, User
 from ..services.room_manager import manager
 from ..services.profanity import get_filter
 from ..services import topics as topic_svc
+
+
+def safe(fn):
+    """事件處理出錯時：回滾資料庫、記 log，並回覆錯誤給前端（不會讓前端一直等不到回應而卡住）。"""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except Exception:  # noqa: BLE001
+            db.session.rollback()
+            current_app.logger.exception("socket 事件 %s 失敗", fn.__name__)
+            return {"ok": False, "error": "伺服器忙碌，請再試一次"}
+    return wrapper
 
 
 def _uid():
@@ -32,6 +47,7 @@ def on_disconnect(*args):
 
 
 @socketio.on("join_room")
+@safe
 def on_join_room(data):
     uid = _uid()
     code = (data or {}).get("code", "")
@@ -46,7 +62,26 @@ def on_join_room(data):
     return {"ok": True, "role": st.role_of(uid), "danmaku": current_app.extensions["content"].danmaku()}
 
 
+@socketio.on("sync")
+@safe
+def on_sync(data):
+    """前端定期對時；如果這條連線還沒加入房間頻道（例如重連時漏掉），順便補加入。"""
+    uid = _uid()
+    code = (data or {}).get("code", "")
+    if uid is None:
+        return {"ok": False, "error": "請先登入"}
+    manager.start_ticker(current_app._get_current_object())  # 計時器如果掛了，順便重啟
+    snap = manager.sync(uid, code)
+    if snap is None:
+        return {"ok": False, "error": "你不在這個房間"}
+    if manager.sid_room.get(request.sid) != code:
+        manager.attach(uid, request.sid, code)
+        join_room(f"room:{code}")
+    return {"ok": True, "state": snap}
+
+
 @socketio.on("leave_room")
+@safe
 def on_leave_room(data):
     uid = _uid()
     code = (data or {}).get("code", "")
@@ -59,6 +94,7 @@ def on_leave_room(data):
 
 
 @socketio.on("start_battle")
+@safe
 def on_start(data):
     uid = _uid()
     err = manager.start(uid, (data or {}).get("code", "")) if uid else "請先登入"
@@ -66,14 +102,17 @@ def on_start(data):
 
 
 @socketio.on("send_line")
+@safe
 def on_send_line(data):
     uid = _uid()
     data = data or {}
-    err = manager.send_line(uid, data.get("code", ""), data.get("text", "")) if uid else "請先登入"
+    cid = str(data.get("cid") or "")[:40] or None
+    err = manager.send_line(uid, data.get("code", ""), data.get("text", ""), cid=cid) if uid else "請先登入"
     return {"ok": err is None, "error": err}
 
 
 @socketio.on("danmaku")
+@safe
 def on_danmaku(data):
     uid = _uid()
     data = data or {}
@@ -82,6 +121,7 @@ def on_danmaku(data):
 
 
 @socketio.on("cast_vote")
+@safe
 def on_vote(data):
     uid = _uid()
     data = data or {}
@@ -94,6 +134,7 @@ def on_vote(data):
 
 
 @socketio.on("invite_friend")
+@safe
 def on_invite(data):
     uid = _uid()
     data = data or {}
@@ -116,6 +157,7 @@ def on_invite(data):
 
 
 @socketio.on("invite_reply")
+@safe
 def on_invite_reply(data):
     uid = _uid()
     data = data or {}

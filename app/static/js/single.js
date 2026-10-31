@@ -108,9 +108,16 @@
     inp.setAttribute('aria-label', `第 ${part.blank + 1} 個空格，${head ? '開頭 ' + head + '，' : ''}${tail ? '結尾 ' + tail + '，' : ''}填 ${mid} 個字母`);
     inp.style.setProperty('--len', mid);
     // 打超過格數（例如整個單字打完）時框框跟著變寬
-    inp.addEventListener('input', () => {
+    inp.addEventListener('input', e => {
       inp.style.setProperty('--len', Math.max(mid, inp.value.length));
-      box.classList.toggle('filled', inp.value.trim().length >= mid);
+      const full = inp.value.trim().length >= mid;
+      box.classList.toggle('filled', full);
+      // 這格的字數打滿了，而且後面還有空格 → 自動跳到下一格（輸入法組字中不跳）
+      if (full && !e.isComposing && inp.value.length === mid) {
+        const inputs = [...$('sentence').querySelectorAll('input')];
+        const next = inputs[inputs.indexOf(inp) + 1];
+        if (next) next.focus({ preventScroll: true });
+      }
     });
     if (head) box.appendChild(fix(head));
     box.appendChild(inp);
@@ -161,10 +168,16 @@
 
   $('sentence').addEventListener('keydown', e => {
     if (e.target.tagName !== 'INPUT') return;
+    const inputs = [...$('sentence').querySelectorAll('input')];
+    const i = inputs.indexOf(e.target);
     if (e.key === ' ' && e.target.value.trim()) {
-      const inputs = [...$('sentence').querySelectorAll('input')];
-      const i = inputs.indexOf(e.target);
       if (i < inputs.length - 1) { e.preventDefault(); inputs[i + 1].focus(); }
+    } else if (e.key === 'Backspace' && !e.target.value && i > 0) {
+      // 空的格子再按刪除 → 回到上一格繼續改
+      e.preventDefault();
+      const prev = inputs[i - 1];
+      prev.focus();
+      prev.setSelectionRange(prev.value.length, prev.value.length);
     }
   });
   // 玩家可以只打中間的字母，也可以整個單字打完
@@ -233,7 +246,7 @@
       justSpoke = false;
       await sleep(wait);
       showTyping(false);
-      addMsg('opp', esc(r.en));
+      addMsg('opp', esc(r.en), r.zh ? `<div class="zh-tr">${esc(r.zh)}</div>` : '');
       await sleep(OPP_READ_MS);
       return step();
     }
@@ -278,8 +291,24 @@
     setTimeout(() => window.confetti({ ...base, particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 } }), 400);
   }
 
+  // 結束畫面：按任意鍵（電腦）直接去復盤；焦點在按鈕/連結上按 Enter、空白鍵則照常觸發那個按鈕
+  function anyKeyToReview() {
+    const shownAt = performance.now();
+    document.addEventListener('keydown', function onKey(e) {
+      if (performance.now() - shownAt < 600) return;  // 避免最後一題按下的 Enter 直接被當成「任意鍵」
+      if (['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = document.activeElement;
+      if (el && el.closest && el.closest('.overlay') && el.matches('a, button') && (e.key === 'Enter' || e.key === ' ')) return;
+      e.preventDefault();
+      document.removeEventListener('keydown', onKey);
+      location.href = G.reviewUrl;
+    });
+  }
+
   function showEnd(r) {
     stopTimer();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    anyKeyToReview();
     $('promptBox').hidden = true;
     $('waitBox').hidden = true;
     $('winReview').href = G.reviewUrl;
@@ -293,7 +322,7 @@
         html += `<div class="exp-card${e.new_title ? ' new-title' : ''}">
           <img class="exp-badge" src="${badge}" alt="${esc(e.title || '')}徽章" width="64" height="64">
           <div class="exp-info">
-            <div><b class="exp-gain">+${e.gained} EXP</b> <span class="small muted">${e.first_clear ? '首次破關' : '重玩'}</span></div>
+            <div><b class="exp-gain">+${e.gained} EXP</b> <span class="small muted">${e.first_clear ? '首次破關' : '重玩'}${e.translator ? ` · 翻譯蒟蒻 ×${G.translatorPct}%` : ''}</span></div>
             ${e.new_title ? `<div class="exp-newtitle">獲得新頭銜「${esc(e.title)}」！</div>` : `<div class="small"><b>${esc(e.title || '')}</b></div>`}
             ${e.leveled_up ? `<div class="small">升級！Lv.${e.old_level} → <b>Lv.${e.new_level}</b></div>` : ''}
             ${pg ? `<div class="levelbar"><i style="width:0" data-pct="${pg.pct}"></i></div>

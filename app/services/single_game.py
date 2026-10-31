@@ -38,6 +38,7 @@ def new_run(user, difficulty, script_file):
     if not lines:
         return None
     state = {"lines": lines, "idx": 0, "aura": cfg("AURA_START"), "combo": 0, "max_combo": 0,
+             "translator": bool(getattr(user, "translator", False)),  # 開局時鎖定，中途切換不影響這一局
              "pending": None, "log": [], "started": time.time()}
     run = SingleRun(user_id=user.id, difficulty=difficulty, script_file=script_file, state=state)
     db.session.add(run)
@@ -103,7 +104,10 @@ def next_step(run):
     if line["speaker"] == "OPP":
         state["log"].append({"line": i})
         _save(run, state)
-        return {"type": "opp", "en": line["en"], "progress": prog}
+        out = {"type": "opp", "en": line["en"], "progress": prog}
+        if state.get("translator"):
+            out["zh"] = line["zh"]  # 翻譯蒟蒻
+        return out
     if not line["blanks"]:
         state["log"].append({"line": i})
         _save(run, state)
@@ -165,10 +169,13 @@ def _finish(run, state, result):
                                                 script_file=run.script_file).first()
         base = cfg("EXP_SINGLE_FIRST").get(run.difficulty, 10)
         amount = base if first else max(1, round(base * cfg("EXP_SINGLE_REPEAT_RATIO")))
+        if state.get("translator"):
+            amount = max(1, round(amount * cfg("TRANSLATOR_EXP_RATIO")))
         if first:
             db.session.add(ScriptClear(user_id=run.user_id, difficulty=run.difficulty, script_file=run.script_file))
         gained = leveling.add_exp(run.user, amount)
         gained["first_clear"] = first
+        gained["translator"] = bool(state.get("translator"))
         run.exp_gained = amount
     state["exp"] = gained
     run.state = dict(state)
