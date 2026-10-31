@@ -463,3 +463,10 @@ def test_admin_emails_parsing(monkeypatch):
     finally:
         monkeypatch.delenv("ADMIN_EMAILS")
         importlib.reload(cfgmod)
+
+
+def test_admin_forbidden_diagnostics(app):
+    c = register_and_login(app, "diag@x.com", "診斷")
+    r = c.get("/admin/")
+    html = r.get_data(as_text=True)
+    assert r.status_code == 403 and "diag@x.com" in html and "ADMIN_EMAILS" in html

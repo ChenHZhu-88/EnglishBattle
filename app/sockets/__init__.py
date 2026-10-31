@@ -35,6 +35,9 @@ def _uid():
 def on_connect(auth=None):
     uid = _uid()
     if uid is None:
+        # 記下被拒絕的原因（Render logs 上看得到）
+        why = "帳號已封禁" if current_user.is_authenticated else "這條連線沒有登入狀態（沒帶到登入 cookie）"
+        current_app.logger.warning("socket 連線被拒：%s ua=%s", why, request.headers.get("User-Agent", "")[:80])
         return False
     manager.start_ticker(current_app._get_current_object())
     manager.connect(uid, request.sid)

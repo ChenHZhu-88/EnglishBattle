@@ -98,7 +98,9 @@ def create_app(config_class=Config):
     with app.app_context():
         db.create_all()
         _add_missing_columns()
-        app.logger.warning("ADMIN_EMAILS：設定了 %d 個服主信箱", len(app.config.get("ADMIN_EMAILS") or ()))
+        # pid：如果同一次部署出現好幾個不同 pid，代表開了多個 worker（房間狀態會亂掉，Start Command 要用 -w 1）
+        app.logger.warning("啟動（pid=%s）ADMIN_EMAILS：設定了 %d 個服主信箱", os.getpid(),
+                           len(app.config.get("ADMIN_EMAILS") or ()))
         promote_admins(app)
         # 已移除的主題（例如霓虹競技場）一律改回預設的漫畫主題
         User.query.filter(User.theme.notin_(list(THEMES))).update({"theme": "comic"}, synchronize_session=False)

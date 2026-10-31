@@ -17,7 +17,11 @@ def admin_required(f):
     @login_required
     def wrapper(*a, **kw):
         if not current_user.is_admin:
-            abort(403)
+            # 不是服主：顯示原因，方便自己排查 ADMIN_EMAILS 設定（只顯示自己的資訊與名單數量，不會列出名單）
+            emails = current_app.config.get("ADMIN_EMAILS") or set()
+            return render_template("admin/forbidden.html", email=current_user.email,
+                                   verified=current_user.is_verified, list_count=len(emails),
+                                   in_list=current_user.email.lower() in emails), 403
         return f(*a, **kw)
     return wrapper
 
