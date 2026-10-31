@@ -3,7 +3,7 @@
 {% block content %}
 <div class="stack">
   <h1>{{ diff.name }}・自選腳本</h1>
-  <p class="muted" style="margin:0">你已經全破這個難度，想再嗆誰一次？重玩可以拿到首破 20% 的 EXP。</p>
+  <p class="muted" style="margin:0">你已經全破這個難度，想再嗆誰一次？重玩可以拿到首破 20% 的 EXP，殺氣值 100 通關再 ×1.5。</p>
   <form method="post" action="{{ url_for('single.start') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="difficulty" value="{{ diff.key }}">

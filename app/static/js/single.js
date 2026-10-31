@@ -334,7 +334,7 @@
         html += `<div class="exp-card${e.new_title ? ' new-title' : ''}">
           <img class="exp-badge" src="${badge}" alt="${esc(e.title || '')}徽章" width="64" height="64">
           <div class="exp-info">
-            <div><b class="exp-gain">+${e.gained} EXP</b> <span class="small muted">${e.first_clear ? '首次破關' : '重玩'}${e.translator ? ` · 翻譯蒟蒻 ×${G.translatorPct}%` : ''}</span></div>
+            <div><b class="exp-gain">+${e.gained} EXP</b> <span class="small muted">${e.first_clear ? '首次破關' : '重玩 ×20%'}${e.full_aura ? ` · <b class="exp-fullaura">殺氣滿點 ×${e.full_aura_ratio}</b>` : ''}${e.translator ? ` · 翻譯蒟蒻 ×${G.translatorPct}%` : ''}</span></div>
             ${e.new_title ? `<div class="exp-newtitle">獲得新頭銜「${esc(e.title)}」！</div>` : `<div class="small"><b>${esc(e.title || '')}</b></div>`}
             ${e.leveled_up ? `<div class="small">升級！Lv.${e.old_level} → <b>Lv.${e.new_level}</b></div>` : ''}
             ${pg ? `<div class="levelbar"><i style="width:0" data-pct="${pg.pct}"></i></div>

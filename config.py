@@ -73,10 +73,11 @@ class Config:
     EXP_MULTI_LOSE = 20
     EXP_MULTI_DRAW = 30
     EXP_JUDGE_VOTE = 10
-    EXP_SINGLE_FIRST = {"elementary": 20, "junior": 35, "senior": 55, "college": 80, "hell": 120}
+    EXP_SINGLE_FIRST = {"elementary": 50, "junior": 70, "senior": 90, "college": 120, "hell": 200}
     EXP_SINGLE_REPEAT_RATIO = 0.2
     END_REDIRECT_SECONDS = 7       # 單人結束畫面幾秒後自動跳到復盤
     TRANSLATOR_EXP_RATIO = 0.6     # 開翻譯蒟蒻破關，EXP 打六折
+    FULL_AURA_EXP_RATIO = 1.5      # 殺氣值滿（AURA_MAX）通關，EXP ×1.5；首破、重玩（×0.2）都適用
 
     WTF_CSRF_TIME_LIMIT = None
 

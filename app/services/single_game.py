@@ -167,15 +167,23 @@ def _finish(run, state, result):
     if result == "win":
         first = not ScriptClear.query.filter_by(user_id=run.user_id, difficulty=run.difficulty,
                                                 script_file=run.script_file).first()
-        base = cfg("EXP_SINGLE_FIRST").get(run.difficulty, 10)
-        amount = base if first else max(1, round(base * cfg("EXP_SINGLE_REPEAT_RATIO")))
+        full_aura = state["aura"] >= cfg("AURA_MAX")
+        # 倍率相乘後只四捨五入一次：首破 ×1 / 重玩 ×0.2 → 殺氣滿 ×1.5 → 翻譯蒟蒻 ×0.6
+        amount = float(cfg("EXP_SINGLE_FIRST").get(run.difficulty, 10))
+        if not first:
+            amount *= cfg("EXP_SINGLE_REPEAT_RATIO")
+        if full_aura:
+            amount *= cfg("FULL_AURA_EXP_RATIO")
         if state.get("translator"):
-            amount = max(1, round(amount * cfg("TRANSLATOR_EXP_RATIO")))
+            amount *= cfg("TRANSLATOR_EXP_RATIO")
+        amount = max(1, round(amount))
         if first:
             db.session.add(ScriptClear(user_id=run.user_id, difficulty=run.difficulty, script_file=run.script_file))
         gained = leveling.add_exp(run.user, amount)
         gained["first_clear"] = first
         gained["translator"] = bool(state.get("translator"))
+        gained["full_aura"] = full_aura
+        gained["full_aura_ratio"] = cfg("FULL_AURA_EXP_RATIO")
         run.exp_gained = amount
     state["exp"] = gained
     run.state = dict(state)

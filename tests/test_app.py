@@ -80,6 +80,8 @@ def test_single_win_and_lose(app):
     c = register_and_login(app, "s@x.com", "單人王")
     run_id, end = _play(app, c, "elementary", correct=True)
     first_exp = app.config["EXP_SINGLE_FIRST"]["elementary"]
+    if end["exp"]["full_aura"]:
+        first_exp = round(first_exp * app.config["FULL_AURA_EXP_RATIO"])
     assert end["result"] == "win" and end["exp"]["gained"] == first_exp and end["exp"]["first_clear"]
     with app.app_context():
         u = User.query.filter_by(email="s@x.com").first()
@@ -356,12 +358,50 @@ def test_translator_option(app):
         if step["type"] == "end" or step.get("result") in ("win", "lose"):
             break
     assert saw_zh
-    want = max(1, round(app.config["EXP_SINGLE_FIRST"]["elementary"] * app.config["TRANSLATOR_EXP_RATIO"]))
+    ratio = app.config["TRANSLATOR_EXP_RATIO"] * (app.config["FULL_AURA_EXP_RATIO"] if step["exp"]["full_aura"] else 1)
+    want = max(1, round(app.config["EXP_SINGLE_FIRST"]["elementary"] * ratio))
     assert step["result"] == "win" and step["exp"]["translator"] and step["exp"]["gained"] == want  # 首破 × 0.6
     # 關掉
     c.post("/settings", data={"action": "translator", "translator": "0"})
     with app.app_context():
         assert User.query.filter_by(email="tr@x.com").first().translator is False
+
+
+def _finish_with_aura(app, c, run_id, aura):
+    """直接把這局快轉到最後一句、設定殺氣值，再呼叫 next 結算。"""
+    with app.app_context():
+        run = db.session.get(SingleRun, run_id)
+        st = dict(run.state)
+        st.update(idx=len(st["lines"]), pending=None, aura=aura)
+        run.state = st
+        db.session.commit()
+    end = c.post(f"/api/single/{run_id}/next").get_json()
+    assert end["type"] == "end" and end["result"] == "win"
+    return end["exp"]
+
+
+def test_full_aura_exp_bonus(app):
+    """殺氣值 100 通關 EXP ×1.5；重玩也適用（×0.2 ×1.5）。"""
+    c = register_and_login(app, "fa@x.com", "殺氣滿")
+    base = app.config["EXP_SINGLE_FIRST"]["senior"]
+    full, rep = app.config["FULL_AURA_EXP_RATIO"], app.config["EXP_SINGLE_REPEAT_RATIO"]
+    r = c.post("/single/start", data={"difficulty": "senior"})
+    run_id = int(r.headers["Location"].split("/")[-1])
+    e = _finish_with_aura(app, c, run_id, app.config["AURA_MAX"])
+    assert e["first_clear"] and e["full_aura"] and e["gained"] == round(base * full)  # 首破 ×1.5
+    # 同一個腳本重玩、殺氣滿：×0.2 ×1.5
+    r = c.post("/single/start", data={"difficulty": "senior", "retry_run": str(run_id)})
+    run2 = int(r.headers["Location"].split("/")[-1])
+    e = _finish_with_aura(app, c, run2, app.config["AURA_MAX"])
+    assert not e["first_clear"] and e["full_aura"] and e["gained"] == round(base * rep * full)
+    # 重玩、殺氣沒滿：只有 ×0.2
+    r = c.post("/single/start", data={"difficulty": "senior", "retry_run": str(run_id)})
+    run3 = int(r.headers["Location"].split("/")[-1])
+    e = _finish_with_aura(app, c, run3, app.config["AURA_MAX"] - 1)
+    assert not e["first_clear"] and not e["full_aura"] and e["gained"] == round(base * rep)
+    with app.app_context():
+        u = User.query.filter_by(email="fa@x.com").first()
+        assert u.exp == round(base * full) + round(base * rep * full) + round(base * rep)
 
 
 def test_add_missing_columns_on_old_db(tmp_path):
