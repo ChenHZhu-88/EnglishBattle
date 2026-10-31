@@ -21,7 +21,7 @@
   function addMsg(kind, html, extra = '') {
     const wrap = document.createElement('div');
     wrap.className = `msg ${kind}`;
-    const av = kind === 'opp' ? `<div class="av">${esc(G.oppName.slice(0, 1))}</div>` : '';
+    const av = /^opp( has-tr)?$/.test(kind) ? `<div class="av">${esc(G.oppName.slice(0, 1))}</div>` : '';
     wrap.innerHTML = `${av}<div class="col"><div class="bubble">${html}</div>${extra}</div>`;
     chat.appendChild(wrap);
     scrollDown();
@@ -246,7 +246,8 @@
       justSpoke = false;
       await sleep(wait);
       showTyping(false);
-      addMsg('opp', esc(r.en), r.zh ? `<div class="zh-tr">${esc(r.zh)}</div>` : '');
+      // 翻譯放在對話框裡面（英文下方），頭像才會跟對話框對齊
+      addMsg('opp' + (r.zh ? ' has-tr' : ''), esc(r.en) + (r.zh ? `<div class="zh-tr">${esc(r.zh)}</div>` : ''));
       await sleep(OPP_READ_MS);
       return step();
     }

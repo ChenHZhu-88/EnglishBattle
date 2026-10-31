@@ -274,9 +274,9 @@ body.fullscreen{overflow:hidden}
 @media (hover:hover) and (pointer:fine){.anykey{display:block;margin-top:-4px}}
 
 /* 翻譯蒟蒻 */
-.zh-tr{font-size:13px;line-height:1.4;padding:2px 4px 0;color:var(--chat-name);opacity:.95;animation:fade .4s}
-.zh-tr::before{content:"譯｜";font-weight:900;opacity:.7}
-.sys.translator-on{background:var(--primary);color:var(--on-primary)}
+.zh-tr{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:13px;line-height:1.45;opacity:.72;animation:fade .4s}
+.zh-tr::before{content:"譯";display:inline-block;margin-right:6px;padding:0 5px;border-radius:4px;font-size:11px;font-weight:900;line-height:1.5;background:var(--opp-text);color:var(--opp-bg)}
+.sys.translator-on{font-weight:700}
 .switch-row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;margin:2px 0 0;border-radius:999px;background:var(--surface-2);border:var(--border-w) solid var(--outline);position:relative;cursor:pointer;transition:background .2s}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:calc(30px - 4px - var(--border-w) * 2);height:calc(30px - 4px - var(--border-w) * 2);border-radius:50%;background:var(--text);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}

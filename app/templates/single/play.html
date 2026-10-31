@@ -18,7 +18,7 @@
   </div>
   <div class="chat-body" id="chat" aria-live="polite">
     <div class="sys">對方加入了聊天室。準備開嗆！</div>
-    {% if translator %}<div class="sys translator-on">翻譯蒟蒻開啟中：對手的話會附上中文，破關 EXP 只拿 {{ translator_pct }}%</div>{% endif %}
+    {% if translator %}<div class="sys translator-on">翻譯蒟蒻開啟中 · 破關 EXP ×{{ translator_pct }}%</div>{% endif %}
   </div>
   <form class="answer" id="answerForm" autocomplete="off">
     <div class="wait" id="waitBox">對方輸入中…</div>
