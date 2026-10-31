@@ -44,7 +44,7 @@
     <a class="small" id="winTitles" href="{{ url_for('main.titles') }}" hidden>查看頭銜圖鑑 ›</a>
     <div class="anykey small muted">按任意鍵看復盤</div>
     <div class="btns">
-      <a class="btn" id="winReview" href="#">看復盤</a>
+      <a class="btn" id="winReview" href="#">看復盤（<span id="winCount" class="num">{{ end_seconds }}</span>）</a>
       <form method="post" action="{{ url_for('single.start') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="difficulty" value="{{ run.difficulty }}"><button class="btn ghost block" type="submit">下一個腳本</button></form>
     </div>
   </div>
@@ -59,7 +59,7 @@
     <div class="headline">被嗆爆了…</div>
     <p style="margin:0">殺氣值歸零，<b>{{ opp_name }}</b> 贏了這一局。哭完我們來復盤。</p>
     <div class="anykey small muted">按任意鍵看復盤</div>
-    <div class="btns"><a class="btn" id="loseReview" href="#">看復盤（<span id="loseCount">5</span>）</a></div>
+    <div class="btns"><a class="btn" id="loseReview" href="#">看復盤（<span id="loseCount" class="num">{{ end_seconds }}</span>）</a></div>
   </div>
 </div>
 {% endblock %}
@@ -72,6 +72,7 @@ window.GAME = {
   badgeUrl: "{{ url_for('static', filename='img/badges/__B__.svg') }}",
   oppName: {{ opp_name|tojson }},
   auraMax: {{ aura_max }},
+  endSeconds: {{ end_seconds }},
   translator: {{ 'true' if translator else 'false' }},
   translatorPct: {{ translator_pct }}
 };

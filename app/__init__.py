@@ -48,6 +48,10 @@ def create_app(config_class=Config):
 
     @app.before_request
     def kick_banned():
+        # ADMIN_EMAILS 名單內的帳號：每次請求都檢查，已經登入著的人也會立刻變成服主
+        if (current_user.is_authenticated and not current_user.is_admin and current_user.is_verified
+                and current_user.email.lower() in app.config.get("ADMIN_EMAILS", ())):
+            promote_admins(app, current_user._get_current_object())
         if current_user.is_authenticated and current_user.is_banned:
             reason = current_user.banned_reason or "違反使用規範"
             logout_user()
@@ -94,6 +98,7 @@ def create_app(config_class=Config):
     with app.app_context():
         db.create_all()
         _add_missing_columns()
+        app.logger.warning("ADMIN_EMAILS：設定了 %d 個服主信箱", len(app.config.get("ADMIN_EMAILS") or ()))
         promote_admins(app)
         # 已移除的主題（例如霓虹競技場）一律改回預設的漫畫主題
         User.query.filter(User.theme.notin_(list(THEMES))).update({"theme": "comic"}, synchronize_session=False)

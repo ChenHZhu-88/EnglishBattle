@@ -306,6 +306,17 @@
     });
   }
 
+  // 結束畫面倒數 G.endSeconds 秒後自動跳到復盤（贏、輸都一樣）
+  function countdownToReview(id) {
+    let n = G.endSeconds || 6;
+    $(id).textContent = n;
+    const t = setInterval(() => {
+      n -= 1;
+      $(id).textContent = Math.max(0, n);
+      if (n <= 0) { clearInterval(t); location.href = G.reviewUrl; }
+    }, 1000);
+  }
+
   function showEnd(r) {
     stopTimer();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -338,14 +349,10 @@
       $('winBox').hidden = false;
       setTimeout(() => $('winExp').querySelectorAll('.levelbar i').forEach(i => { i.style.width = i.dataset.pct + '%'; }), 450);
       celebrate();
+      countdownToReview('winCount');
     } else {
       $('loseBox').hidden = false;
-      let n = 5;
-      const t = setInterval(() => {
-        n -= 1;
-        $('loseCount').textContent = n;
-        if (n <= 0) { clearInterval(t); location.href = G.reviewUrl; }
-      }, 1000);
+      countdownToReview('loseCount');
     }
   }
 

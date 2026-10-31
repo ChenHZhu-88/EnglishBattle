@@ -444,5 +444,22 @@ def test_admin_emails_env(app):
             from app import promote_admins
             promote_admins(app)
             assert db.session.get(User, u.id).is_admin
+        # 已經登入著的人：名單後來才加上 → 下一個請求就生效，不用重新登入
+        late = register_and_login(app, "late@x.com", "晚到的")
+        assert late.get("/admin/").status_code == 403
+        app.config["ADMIN_EMAILS"] = {"late@x.com"}
+        assert late.get("/admin/").status_code == 200
     finally:
         app.config["ADMIN_EMAILS"] = set()
+
+
+def test_admin_emails_parsing(monkeypatch):
+    import importlib
+    import config as cfgmod
+    monkeypatch.setenv("ADMIN_EMAILS", ' "Chris@ChrisZhang.net" ; b@x.com ,, ')
+    importlib.reload(cfgmod)
+    try:
+        assert cfgmod.Config.ADMIN_EMAILS == {"chris@chriszhang.net", "b@x.com"}
+    finally:
+        monkeypatch.delenv("ADMIN_EMAILS")
+        importlib.reload(cfgmod)

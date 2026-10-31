@@ -75,13 +75,17 @@ class Config:
     EXP_JUDGE_VOTE = 10
     EXP_SINGLE_FIRST = {"elementary": 20, "junior": 35, "senior": 55, "college": 80, "hell": 120}
     EXP_SINGLE_REPEAT_RATIO = 0.2
+    END_REDIRECT_SECONDS = 6       # 單人結束畫面幾秒後自動跳到復盤
     TRANSLATOR_EXP_RATIO = 0.6     # 開翻譯蒟蒻破關，EXP 打六折
 
     WTF_CSRF_TIME_LIMIT = None
 
     # ---- 服主（管理員）----
     # 用逗號分隔的 Email，這些帳號完成 Email 驗證後會自動成為服主，例如 ADMIN_EMAILS=a@x.com,b@y.com
-    ADMIN_EMAILS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+    # 容錯：值被加上引號、分號分隔、多餘空白都沒關係
+    ADMIN_EMAILS = {e.strip().strip("\"'").strip().lower()
+                    for e in os.environ.get("ADMIN_EMAILS", "").replace(";", ",").split(",")
+                    if e.strip().strip("\"'").strip()}
 
     # ---- 結束畫面動圖 ----
     # 也可以直接把 win.gif / lose.gif 放進 app/static/img/reactions/，沒有就用內建動畫

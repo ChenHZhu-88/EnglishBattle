@@ -104,6 +104,7 @@ def play(run_id):
                            diff_name=DIFF_NAMES.get(run.difficulty, ""),
                            aura=run.state.get("aura", 50), translator=run.state.get("translator", False),
                            translator_pct=int(current_app.config["TRANSLATOR_EXP_RATIO"] * 100),
+                           end_seconds=current_app.config["END_REDIRECT_SECONDS"],
                            aura_max=current_app.config["AURA_MAX"])
 
 
