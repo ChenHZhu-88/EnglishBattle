@@ -43,5 +43,32 @@
     {% if current_user.is_admin %}<a class="btn alt" href="{{ url_for('admin.dashboard') }}">服主後台</a>{% endif %}
     <a class="btn ghost" href="{{ url_for('auth.logout') }}">登出</a>
   </div>
+  <button class="btn ghost block" type="button" id="aboutBtn">關於</button>
 </div>
+
+<div class="modal-back" id="aboutModal" hidden>
+  <div class="card modal stack" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" style="margin:0">關於嗆爆英文</h2>
+    <dl class="about-list">
+      <dt>版本</dt><dd class="num">v{{ config.APP_VERSION }}</dd>
+      <dt>更新日期</dt><dd class="num">{{ config.APP_UPDATED }}</dd>
+      <dt>作者</dt><dd>{{ config.APP_AUTHOR }}</dd>
+      <dt>問題回報</dt><dd><a href="mailto:{{ config.CONTACT_EMAIL }}?subject=%E5%97%86%E7%88%86%E8%8B%B1%E6%96%87%20Bug%20%E5%9B%9E%E5%A0%B1">{{ config.CONTACT_EMAIL }}</a></dd>
+    </dl>
+    <p class="small muted" style="margin:0">遇到任何 BUG 或問題，歡迎寄信告訴我。</p>
+    <button class="btn block" type="button" id="aboutClose">關閉</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const m = document.getElementById('aboutModal');
+  const close = () => { m.hidden = true; };
+  document.getElementById('aboutBtn').addEventListener('click', () => { m.hidden = false; });
+  document.getElementById('aboutClose').addEventListener('click', close);
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+</script>
 {% endblock %}
