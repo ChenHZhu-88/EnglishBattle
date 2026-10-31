@@ -94,6 +94,7 @@ def create_app(config_class=Config):
     with app.app_context():
         db.create_all()
         _add_missing_columns()
+        promote_admins(app)
         # 已移除的主題（例如霓虹競技場）一律改回預設的漫畫主題
         User.query.filter(User.theme.notin_(list(THEMES))).update({"theme": "comic"}, synchronize_session=False)
         db.session.commit()
@@ -138,3 +139,21 @@ def _add_missing_columns():
             if name not in have:
                 with db.engine.begin() as conn:
                     conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+
+
+def promote_admins(app, user=None):
+    """把 ADMIN_EMAILS 環境變數裡、已完成 Email 驗證的帳號設為服主。
+    啟動時掃一次全部；登入時也會檢查（之後才註冊的帳號，驗證完登入就會生效）。"""
+    from .models import User
+    emails = app.config.get("ADMIN_EMAILS") or set()
+    if not emails:
+        return
+    users = [user] if user is not None else User.query.filter(User.email.in_(list(emails))).all()
+    changed = False
+    for u in users:
+        if u.email.lower() in emails and u.is_verified and not u.is_admin:
+            u.is_admin = True
+            changed = True
+            app.logger.info("ADMIN_EMAILS：%s 已設為服主", u.email)
+    if changed:
+        db.session.commit()

@@ -79,6 +79,10 @@ class Config:
 
     WTF_CSRF_TIME_LIMIT = None
 
+    # ---- 服主（管理員）----
+    # 用逗號分隔的 Email，這些帳號完成 Email 驗證後會自動成為服主，例如 ADMIN_EMAILS=a@x.com,b@y.com
+    ADMIN_EMAILS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+
     # ---- 結束畫面動圖 ----
     # 也可以直接把 win.gif / lose.gif 放進 app/static/img/reactions/，沒有就用內建動畫
     WIN_GIF_URL = os.environ.get("WIN_GIF_URL", "")

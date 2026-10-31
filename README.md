@@ -10,6 +10,7 @@ source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env              # 改 SECRET_KEY
 flask --app run create-admin      # 建立服主帳號（Email / 暱稱 / 密碼）
+# 或設定環境變數 ADMIN_EMAILS=你的信箱（逗號分隔多個），該帳號註冊並完成 Email 驗證後自動成為服主（Render 免費方案沒有 Shell 時用這個）
 python run.py                     # 打開 http://127.0.0.1:5000
 ```
 

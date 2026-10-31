@@ -1,7 +1,7 @@
 import re
 from datetime import timedelta
 
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
 from ..extensions import db
@@ -124,6 +124,8 @@ def login():
             unverified_email = email
             flash("帳號尚未完成 Email 驗證", "error")
         else:
+            from .. import promote_admins
+            promote_admins(current_app, user)  # 在 ADMIN_EMAILS 名單裡就自動成為服主
             login_user(user, remember=bool(request.form.get("remember")), duration=timedelta(days=30))
             nxt = _safe_next(request.args.get("next")) or _safe_next(session.pop("next_url", None))
             return redirect(nxt or url_for("main.lobby"))

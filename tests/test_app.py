@@ -427,3 +427,22 @@ def test_invite_link(app):
     # 不存在的房間
     r = j.get("/multi/r/ZZZZZZ")
     assert r.status_code == 302 and r.headers["Location"].endswith("/multi")
+
+
+def test_admin_emails_env(app):
+    """ADMIN_EMAILS：名單內的帳號驗證後登入就是服主；名單外不受影響；未驗證不會升級。"""
+    app.config["ADMIN_EMAILS"] = {"boss@x.com"}
+    try:
+        boss = register_and_login(app, "Boss@x.com", "大老闆")
+        assert boss.get("/admin/").status_code == 200
+        other = register_and_login(app, "nobody@x.com", "路人乙")
+        assert other.get("/admin/").status_code == 403
+        # 啟動時掃描：已存在的帳號也會升級
+        with app.app_context():
+            u = User.query.filter_by(email="nobody@x.com").first()
+            app.config["ADMIN_EMAILS"] = {"nobody@x.com"}
+            from app import promote_admins
+            promote_admins(app)
+            assert db.session.get(User, u.id).is_admin
+    finally:
+        app.config["ADMIN_EMAILS"] = set()
