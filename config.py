@@ -75,7 +75,7 @@ class Config:
     EXP_JUDGE_VOTE = 10
     EXP_SINGLE_FIRST = {"elementary": 20, "junior": 35, "senior": 55, "college": 80, "hell": 120}
     EXP_SINGLE_REPEAT_RATIO = 0.2
-    END_REDIRECT_SECONDS = 6       # 單人結束畫面幾秒後自動跳到復盤
+    END_REDIRECT_SECONDS = 7       # 單人結束畫面幾秒後自動跳到復盤
     TRANSLATOR_EXP_RATIO = 0.6     # 開翻譯蒟蒻破關，EXP 打六折
 
     WTF_CSRF_TIME_LIMIT = None

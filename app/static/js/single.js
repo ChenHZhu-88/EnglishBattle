@@ -308,7 +308,7 @@
 
   // 結束畫面倒數 G.endSeconds 秒後自動跳到復盤（贏、輸都一樣）
   function countdownToReview(id) {
-    let n = G.endSeconds || 6;
+    let n = G.endSeconds || 7;
     $(id).textContent = n;
     const t = setInterval(() => {
       n -= 1;
