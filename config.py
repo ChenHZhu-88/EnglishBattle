@@ -73,7 +73,7 @@ class Config:
     EXP_MULTI_LOSE = 20
     EXP_MULTI_DRAW = 30
     EXP_JUDGE_VOTE = 10
-    EXP_SINGLE_FIRST = {"elementary": 10, "junior": 15, "senior": 20, "college": 30, "hell": 50}
+    EXP_SINGLE_FIRST = {"elementary": 20, "junior": 35, "senior": 55, "college": 80, "hell": 120}
     EXP_SINGLE_REPEAT_RATIO = 0.2
     TRANSLATOR_EXP_RATIO = 0.6     # 開翻譯蒟蒻破關，EXP 打六折
 
