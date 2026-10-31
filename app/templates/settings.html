@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}設定{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>設定</h1>
+  <div class="card stack">
+    <h2>網站主題</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="theme">
+      <div class="grid-3">
+        {% for key, name in themes.items() %}
+        <label class="card check" style="box-shadow:none;cursor:pointer">
+          <input type="radio" name="theme" id="theme-{{ key }}" value="{{ key }}" {{ 'checked' if current_user.theme == key }}>
+          <span><b>{{ name }}</b>{% if key == 'comic' %}<br><span class="small muted">預設</span>{% endif %}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <button class="btn" type="submit">套用主題</button>
+    </form>
+  </div>
+  <div class="card stack">
+    <h2>暱稱</h2>
+    <form method="post" class="row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="nickname">
+      <input type="text" name="nickname" id="nickname" value="{{ current_user.nickname }}" minlength="2" maxlength="16" style="flex:1;min-width:180px">
+      <button class="btn" type="submit">更新</button>
+    </form>
+  </div>
+  <div class="card stack">
+    <h2>修改密碼</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="password">
+      <label class="field">目前密碼<input type="password" name="old" id="old" required autocomplete="current-password"></label>
+      <label class="field">新密碼<input type="password" name="new" id="new" required minlength="8" autocomplete="new-password"></label>
+      <label class="field">再輸入一次<input type="password" name="new2" id="new2" required minlength="8" autocomplete="new-password"></label>
+      <button class="btn" type="submit">更新密碼</button>
+    </form>
+  </div>
+  <div class="row">
+    {% if current_user.is_admin %}<a class="btn alt" href="{{ url_for('admin.dashboard') }}">服主後台</a>{% endif %}
+    <a class="btn ghost" href="{{ url_for('auth.logout') }}">登出</a>
+  </div>
+</div>
+{% endblock %}

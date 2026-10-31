@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}服主後台{% endblock %}
+{% block content %}
+<h1>服主後台</h1>
+{% include "admin/_nav.html" %}
+<div class="grid-3">
+  {% for label, key in [('註冊會員','users'),('已驗證','verified'),('已封禁','banned'),('目前在線','online'),('進行中房間','rooms'),('完成對戰','battles')] %}
+  <div class="card"><div class="small muted">{{ label }}</div><div class="hero" style="padding:0"><span class="big num" style="font-size:40px">{{ stats[key] }}</span></div></div>
+  {% endfor %}
+  <a class="card" href="{{ url_for('admin.reports') }}" style="text-decoration:none;color:inherit"><div class="small muted">待處理檢舉</div><div class="hero" style="padding:0"><span class="big num" style="font-size:40px;color:var(--danger)">{{ stats.reports }}</span></div></a>
+</div>
+{% endblock %}

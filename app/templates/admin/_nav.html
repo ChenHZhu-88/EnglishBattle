@@ -1,0 +1,7 @@
+{% set ep = request.endpoint %}
+<div class="row" style="margin-bottom:16px">
+  <a class="btn small {{ '' if ep=='admin.dashboard' else 'ghost' }}" href="{{ url_for('admin.dashboard') }}">總覽</a>
+  <a class="btn small {{ '' if ep=='admin.users' else 'ghost' }}" href="{{ url_for('admin.users') }}">會員管理</a>
+  <a class="btn small {{ '' if ep=='admin.reports' else 'ghost' }}" href="{{ url_for('admin.reports') }}">檢舉處理</a>
+  <a class="btn small {{ '' if ep=='admin.content' else 'ghost' }}" href="{{ url_for('admin.content') }}">內容檢查</a>
+</div>

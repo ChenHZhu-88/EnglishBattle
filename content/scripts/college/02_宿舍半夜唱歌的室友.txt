@@ -1,0 +1,10 @@
+OPP: Why are you looking at me like that? ; 你幹嘛那樣看我？;
+ME: It's three a.m. and you're "singing". ; 現在凌晨三點，而你在唱歌。;
+OPP: I'm practicing for karaoke. ; 我在練習唱 KTV。;
+ME: Practice is "useless" when you have no talent. ; 沒天分的話，練習也沒用。;
+OPP: Wow, rude. My friends say I'm great. ; 哇，好沒禮貌。我朋友說我唱得很好。;
+ME: Your friends are either "deaf" or "dishonest". ; 你朋友不是聾了就是在說謊。;
+OPP: You're just grumpy because you're tired. ; 你只是因為累了才脾氣差。;
+ME: I'm tired "because" of you. ; 我累就是因為你。;
+OPP: Fine, I'll sing quietly. ; 好啦，我小聲唱。;
+ME: Or you could try the "silent" version. ; 或者你可以試試靜音版。;

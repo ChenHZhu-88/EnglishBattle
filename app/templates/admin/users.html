@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}會員管理{% endblock %}
+{% block content %}
+<h1>會員管理</h1>
+{% include "admin/_nav.html" %}
+<form class="row" method="get" style="margin-bottom:12px">
+  <input type="search" name="q" id="q" value="{{ q }}" placeholder="搜尋編號 / Email / 暱稱" style="flex:1;min-width:200px">
+  <button class="btn" type="submit">搜尋</button>
+</form>
+<div class="card table-wrap">
+  <table class="table">
+    <thead><tr><th>編號</th><th>暱稱 / Email</th><th>等級</th><th>狀態</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for u in rows %}
+    <tr>
+      <td class="num">#{{ u.public_no }}</td>
+      <td><b>{{ u.nickname }}</b>{% if u.is_admin %} <span class="pill">服主</span>{% endif %}<br><span class="small muted">{{ u.email }}</span></td>
+      <td class="num">Lv.{{ u.level }}<br><span class="small muted">{{ u.exp }} EXP</span></td>
+      <td>
+        {% if u.is_banned %}<span class="pill err">封禁</span><div class="small muted">{{ u.banned_reason }}</div>
+        {% elif not u.is_verified %}<span class="pill warn">未驗證</span>
+        {% else %}<span class="pill ok">正常</span>{% endif %}
+      </td>
+      <td>
+        <div class="row" style="gap:6px">
+        {% if not u.is_admin %}
+          {% if u.is_banned %}
+          <form method="post" action="{{ url_for('admin.unban', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">解封</button></form>
+          {% else %}
+          <form method="post" action="{{ url_for('admin.ban', uid=u.id) }}" class="row" style="gap:6px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="text" name="reason" placeholder="封禁原因" style="width:130px;min-height:36px;padding:4px 8px;font-size:14px"><button class="btn small danger">一鍵封禁</button></form>
+          {% endif %}
+        {% endif %}
+        {% if not u.is_verified %}
+          <form method="post" action="{{ url_for('admin.force_verify', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">手動驗證</button></form>
+          <form method="post" action="{{ url_for('admin.resend', uid=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">重寄驗證信</button></form>
+        {% endif %}
+        </div>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="5" class="muted">找不到會員</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

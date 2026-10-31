@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}破關紀錄{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>我的破關紀錄</h1>
+  {% for d in diffs %}
+  <div class="card stack" style="gap:10px">
+    <div class="spread">
+      <h2 style="margin:0">{{ d.name }}</h2>
+      <span class="pill {{ 'ok' if d.all }} num">{{ d.done }} / {{ d.total }}{% if d.all %} 全破{% endif %}</span>
+    </div>
+    {% if d.scripts %}
+    <div class="levelbar"><i style="width:{{ (d.done * 100 / d.total)|int }}%"></i></div>
+    <ul class="judge-list">
+      {% for s in d.scripts %}
+      <li><span class="pill {{ 'ok' if s.cleared else '' }}">{{ '已破' if s.cleared else '未破' }}</span> {{ s.title }} <span class="small muted">（{{ s.lines }} 句）</span></li>
+      {% endfor %}
+    </ul>
+    {% if d.all %}<a class="btn small ghost" href="{{ url_for('single.pick', difficulty=d.key) }}" style="justify-self:start">自選腳本再玩</a>{% endif %}
+    {% else %}<p class="muted small" style="margin:0">這個難度還沒有腳本。</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

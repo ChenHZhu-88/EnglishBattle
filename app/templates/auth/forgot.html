@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}忘記密碼{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:0 auto">
+  <h1>忘記密碼</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">註冊用的 Email<input type="email" name="email" id="email" required autocomplete="email"></label>
+    <button class="btn block" type="submit">寄重設密碼信</button>
+  </form>
+  {% if dev_link %}<div class="flash ok" style="margin-top:12px"><div class="small">開發模式：直接點這裡重設</div><a href="{{ dev_link }}">{{ dev_link }}</a></div>{% endif %}
+</div>
+{% endblock %}

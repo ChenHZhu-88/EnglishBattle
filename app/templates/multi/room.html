@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}房間 {{ code }}{% endblock %}
+{% block body_class %}fullscreen{% endblock %}
+{% block shell %}
+<div class="room-wrap">
+  <div class="chat-app" id="app">
+    <header class="chat-head">
+      <button class="back" id="leaveBtn" type="button" aria-label="離開房間">‹</button>
+      <div class="who"><b id="topic">載入中…</b><small><span id="statusName"></span> · <span id="judgeCount" class="num"></span> · <span id="seqText" class="num"></span></small></div>
+      <div class="timer idle" id="timer" aria-label="剩餘秒數">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" id="ring"/></svg>
+        <span id="timerNum">–</span>
+      </div>
+    </header>
+    <div class="aura" style="justify-content:space-between">
+      <span id="hostName" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      <span>VS</span>
+      <span id="chalName" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right"></span>
+    </div>
+    <div class="chat-body" id="chat" aria-live="polite"></div>
+    <div class="danmaku-layer" id="dmLayer" aria-hidden="true"></div>
+    <div id="panel"></div>
+  </div>
+  <aside class="room-side" id="side"></aside>
+</div>
+<div class="modal-back" id="reportModal" hidden>
+  <form class="card modal stack" id="reportForm">
+    <h2 style="margin:0">檢舉這句話</h2>
+    <p class="small" id="reportQuote" style="margin:0"></p>
+    <label class="field">原因（選填）<input type="text" id="reportReason" maxlength="200" placeholder="例如：人身攻擊、歧視"></label>
+    <div class="row"><button class="btn danger" type="submit">送出檢舉</button><button class="btn ghost" type="button" id="reportCancel">取消</button></div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.ROOM = {
+  code: {{ code|tojson }},
+  role: {{ role|tojson }},
+  reportUrl: "{{ url_for('multi.report') }}",
+  resultUrl: "{{ url_for('multi.result', code=code) }}",
+  lobbyUrl: "{{ url_for('multi.lobby') }}",
+  badgeBase: "{{ url_for('static', filename='img/badges/') }}"
+};
+</script>
+<script src="{{ url_for('static', filename='js/room.js') }}"></script>
+{% endblock %}

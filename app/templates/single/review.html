@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}復盤：{{ opp_name }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="card stack" style="gap:8px">
+    <div class="spread">
+      <h1 style="margin:0">復盤：{{ opp_name }}</h1>
+      {% if run.result == 'win' %}<span class="pill ok">勝利</span>{% elif run.result == 'lose' %}<span class="pill err">被嗆爆</span>{% else %}<span class="pill">進行中</span>{% endif %}
+    </div>
+    <div class="small muted num">{{ diff_name }} · 最終殺氣值 {{ run.final_aura if run.final_aura is not none else run.state.aura }} · 最高連擊 {{ run.state.max_combo }} · 進度 {{ rows|length }} / {{ total }} 句{% if run.exp_gained %} · +{{ run.exp_gained }} EXP{% endif %}</div>
+  </div>
+  <div class="card">
+    {% for r in rows %}
+    {% set l = r.line %}{% set g = r.log %}
+    <div class="review-row {{ 'me' if l.speaker == 'ME' }}">
+      <span class="who">{{ '我' if l.speaker == 'ME' else opp_name }}</span>
+      <div class="en">{% if l.blanks %}{% for p in l.parts %}{% if p.text is defined %}{{ p.text }}{% else %}<u>{{ l.blanks[p.blank] }}</u>{% endif %}{% endfor %}{% else %}{{ l.en }}{% endif %}</div>
+      <div class="zh">{{ l.zh }}</div>
+      {% if l.blanks and g %}
+      <div class="verdict">
+        {% if g.correct %}<span class="pill ok">答對 · {{ g.elapsed }} 秒 · 殺氣 +{{ g.delta }}</span>
+        {% elif g.timeout %}<span class="pill err">逾時 · 殺氣 {{ g.delta }}</span>
+        {% else %}<span class="pill err">答錯 · 殺氣 {{ g.delta }}</span>{% endif %}
+        {% if not g.correct %}
+        <div class="small" style="margin-top:4px">
+          {% for i in range(l.blanks|length) %}
+          你填：<b>{{ g.given[i] or '（空白）' }}</b> → 正解：<b>{{ l.blanks[i] }}</b>{% if not loop.last %}；{% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% if rows|length < total %}<p class="muted small" style="margin-top:12px">後面還有 {{ total - rows|length }} 句沒機會說出口，下次再嗆回來！</p>{% endif %}
+  </div>
+  <div class="row">
+    {% if run.result != 'win' %}
+    <form method="post" action="{{ url_for('single.start') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="difficulty" value="{{ run.difficulty }}">
+      <input type="hidden" name="retry_run" value="{{ run.id }}">
+      <button class="btn" type="submit">再挑戰一次</button>
+    </form>
+    {% endif %}
+    <form method="post" action="{{ url_for('single.start') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="difficulty" value="{{ run.difficulty }}">
+      <button class="btn {{ 'ghost' if run.result != 'win' }}" type="submit">換一個腳本</button>
+    </form>
+    <a class="btn ghost" href="{{ url_for('single.select') }}">換難度</a>
+    <a class="btn ghost" href="{{ url_for('main.lobby') }}">回大廳</a>
+  </div>
+</div>
+{% endblock %}

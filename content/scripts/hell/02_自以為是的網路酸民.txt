@@ -1,0 +1,12 @@
+OPP: Your opinion is wrong and you should feel bad. ; 你的意見是錯的，你應該感到羞愧。;
+ME: Your argument is "fundamentally" "flawed". ; 你的論點根本就有缺陷。;
+OPP: Says who? I've done my research. ; 誰說的？我有做功課。;
+ME: Watching one video isn't "research", it's "procrastination". ; 看一支影片不叫研究，叫拖延。;
+OPP: At least I'm not an ignorant sheep. ; 至少我不是無知的羊。;
+ME: Calling people "sheep" is "remarkably" unoriginal. ; 罵人是羊實在毫無新意。;
+OPP: You're just mad because I'm right. ; 你只是因為我說對了才生氣。;
+ME: Your "confidence" is "inversely" "proportional" to your knowledge. ; 你的自信和你的知識成反比。;
+OPP: Big words don't make you smart. ; 用艱深的字不會讓你變聰明。;
+ME: But they make your "hypocrisy" painfully "obvious". ; 但它們讓你的虛偽明顯得令人心痛。;
+OPP: ... I'm logging off. ; ……我要下線了。;
+ME: The most "intelligent" decision you've made "today". ; 這是你今天做過最聰明的決定。;

@@ -1,0 +1,13 @@
+# 國小：單字簡單，一句一個空格
+OPP: Hey! Get off the slide. It is mine! ; 喂！從溜滑梯下來，那是我的！;
+ME: No! I was here "first". ; 不要！是我先來的。;
+OPP: You are too slow and too small. ; 你太慢又太小了。;
+ME: You are so "rude". ; 你真沒禮貌。;
+OPP: I am the king of the playground! ; 我是遊樂場之王！;
+ME: You are not a king. You are a "baby". ; 你才不是國王，你是小寶寶。;
+OPP: Babies cannot run fast like me. ; 小寶寶才不能跑得像我這麼快。;
+ME: You always "cry" when you lose. ; 你每次輸了都在哭。;
+OPP: That is not true! ; 才沒有！;
+ME: Then let's "race" to the tree. ; 那我們比賽跑到那棵樹。;
+OPP: Fine. But I will win! ; 好啊，但我會贏！;
+ME: See you at the "top"! ; 頂端見啦！;

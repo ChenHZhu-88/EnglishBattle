@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}檢舉處理{% endblock %}
+{% block content %}
+<h1>檢舉處理</h1>
+{% include "admin/_nav.html" %}
+<div class="row" style="margin-bottom:12px">
+  {% for k, n in [('open','待處理'),('banned','已封禁'),('dismissed','已駁回')] %}
+  <a class="pill {{ 'ok' if status == k }}" href="{{ url_for('admin.reports', status=k) }}">{{ n }}</a>
+  {% endfor %}
+</div>
+<div class="stack">
+{% for r in rows %}
+  <div class="card stack" style="gap:10px">
+    <div class="spread">
+      <div><b>被檢舉：{{ r.target.nickname }}</b> <span class="small muted">#{{ r.target.public_no }}{% if r.target.is_banned %} · 已封禁{% endif %}</span></div>
+      <span class="small muted">{{ r.created_at.strftime('%Y-%m-%d %H:%M') }} UTC · 檢舉人 {{ r.reporter.nickname }}</span>
+    </div>
+    {% if r.reason %}<div class="small">原因：{{ r.reason }}</div>{% endif %}
+    {% if r.room %}<div class="small muted">房間 {{ r.room.code }} · 主題「{{ r.room.topic }}」</div>{% endif %}
+    <div style="border-left:3px solid var(--border);padding-left:10px">
+      {% for m in context.get(r.id, []) %}
+      <div class="small" style="{{ 'background:var(--flash-err-bg);color:var(--flash-err-text);padding:2px 6px;border-radius:4px;font-weight:700' if m.id == r.message_id }}">
+        #{{ m.seq }} <b>{{ m.sender.nickname }}</b>：{{ m.raw_text }}{% if m.raw_text != m.filtered_text %} <span class="muted">（已過濾顯示：{{ m.filtered_text }}）</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if r.status == 'open' %}
+    <div class="row">
+      <form method="post" action="{{ url_for('admin.handle_report', rid=r.id, action='ban') }}" class="row" style="gap:6px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="reason" placeholder="封禁原因（選填）" style="width:180px;min-height:36px;padding:4px 8px;font-size:14px">
+        <button class="btn small danger" {{ 'disabled' if r.target.is_admin }}>一鍵封禁</button>
+      </form>
+      <form method="post" action="{{ url_for('admin.handle_report', rid=r.id, action='dismiss') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">駁回</button></form>
+    </div>
+    {% endif %}
+  </div>
+{% else %}
+  <p class="muted">沒有{{ {'open':'待處理','banned':'已封禁','dismissed':'已駁回'}[status] }}的檢舉。</p>
+{% endfor %}
+</div>
+{% endblock %}

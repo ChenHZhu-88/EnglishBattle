@@ -1,0 +1,13 @@
+# 單人模式結束時，對手最後講的一句話（隨機抽一句）
+# LOSE: 你被嗆爆時，對手嗆你的話
+# WIN:  你贏了時，對手認輸的話
+LOSE: Practice your English first!
+LOSE: Come back when you can spell.
+LOSE: Is that all you've got? Go study!
+LOSE: Nice try. Maybe next semester.
+LOSE: Your English needs a tutor, not a fight.
+LOSE: Speechless? Thought so.
+WIN: Okay, okay... you win this time.
+WIN: Fine! I'm out of words.
+WIN: How is your English so good?!
+WIN: I need to practice my English first...

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_macros.html" import levelbar with context %}
+{% block title %}頭銜圖鑑{% endblock %}
+{% block content %}
+{% set cur = title_for(current_user.level) %}
+<div class="stack">
+  <div class="card title-hero">
+    <div class="hero-badge-wrap"><img class="hero-badge" src="{{ url_for('static', filename='img/badges/' ~ cur.badge ~ '.svg') }}" alt="{{ cur.name }}徽章" width="120" height="120"></div>
+    <div class="stack" style="gap:8px;min-width:0;flex:1">
+      <div class="small muted">目前頭銜</div>
+      <h1 style="margin:0">{{ cur.name }}</h1>
+      <div class="small muted num">Lv.{{ current_user.level }} · 累計 {{ current_user.exp }} EXP · 最高 Lv.{{ max_level }}</div>
+      {{ levelbar(current_user) }}
+      {% if to_next %}
+      <div class="next-title">
+        <img src="{{ url_for('static', filename='img/badges/' ~ to_next.title.badge ~ '.svg') }}" alt="" width="36" height="36">
+        <span>再升 <b class="num">{{ to_next.levels }}</b> 級（還差 <b class="num">{{ to_next.exp }}</b> EXP）就能解鎖「<b>{{ to_next.title.name }}</b>」</span>
+      </div>
+      {% else %}
+      <div class="next-title"><span>你已經拿到最高頭銜了，太狂了！</span></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2 style="margin:8px 0 0">全部頭銜</h2>
+  <div class="title-grid">
+    {% for t in book %}
+    <div class="card title-card {{ 'unlocked' if t.unlocked else 'locked' }}{{ ' current' if t.current }}" style="--i:{{ loop.index0 }}">
+      <div class="tb">
+        <img src="{{ url_for('static', filename='img/badges/' ~ t.badge ~ '.svg') }}" alt="{{ t.name }}徽章" width="84" height="84" loading="lazy">
+        {% if not t.unlocked %}<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>{% endif %}
+      </div>
+      <b class="tname">{{ t.name }}</b>
+      <span class="small muted num">Lv.{{ t.min }} 解鎖 · {{ t.exp }} EXP</span>
+      {% if t.current %}<span class="pill ok">目前頭銜</span>
+      {% elif t.unlocked %}<span class="pill">已解鎖</span>
+      {% else %}<span class="pill warn num">還差 {{ t.left }} EXP</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card stack" style="gap:10px">
+    <h2 style="margin:0">怎麼賺 EXP</h2>
+    <div class="table-wrap"><table class="table">
+      <tr><th>單人首次破關</th><td>{% for k, n in diffs %}<span class="pill" style="margin:2px">{{ n }} +{{ single_exp.get(k, 10) }}</span>{% endfor %}</td></tr>
+      <tr><th>單人重玩破關</th><td>首破的 {{ repeat_pct }}%</td></tr>
+      <tr><th>多人對戰贏</th><td>+{{ cfg.EXP_MULTI_WIN_BASE }}，每多 1 票 +{{ cfg.EXP_MULTI_WIN_PER_VOTE }}（最多 {{ cfg.EXP_MULTI_WIN_CAP }}）</td></tr>
+      <tr><th>多人對戰輸 / 平手</th><td>+{{ cfg.EXP_MULTI_LOSE }} / +{{ cfg.EXP_MULTI_DRAW }}</td></tr>
+      <tr><th>當評審投票</th><td>+{{ cfg.EXP_JUDGE_VOTE }}</td></tr>
+    </table></div>
+    <div class="row"><a class="btn" href="{{ url_for('single.select') }}">去單人模式賺 EXP</a><a class="btn ghost" href="{{ url_for('multi.lobby') }}">多人對戰</a></div>
+  </div>
+</div>
+{% endblock %}

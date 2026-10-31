@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}登入{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:0 auto">
+  <h1>登入</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Email<input type="email" name="email" id="email" required autocomplete="email" value="{{ unverified_email or '' }}"></label>
+    <label class="field">密碼<input type="password" name="password" id="password" required autocomplete="current-password"></label>
+    <label class="check"><input type="checkbox" name="remember" id="remember" value="1"> 記住我（30 天）</label>
+    <button class="btn block" type="submit">登入</button>
+  </form>
+  {% if unverified_email %}
+  <form method="post" action="{{ url_for('auth.resend') }}" class="stack" style="margin-top:12px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="email" value="{{ unverified_email }}">
+    <button class="btn ghost block" type="submit">重寄驗證信</button>
+  </form>
+  {% endif %}
+  <p class="small" style="margin-top:14px"><a href="{{ url_for('auth.forgot') }}">忘記密碼？</a> · 還沒有帳號？<a href="{{ url_for('auth.register') }}">註冊</a></p>
+</div>
+{% endblock %}

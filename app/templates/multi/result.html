@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge with context %}
+{% block title %}對戰紀錄 {{ room.code }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="card stack">
+    <div class="spread"><h1 style="margin:0">{{ room.topic }}</h1><span class="pill">{{ status_name }}</span></div>
+    <div class="vs">
+      <div class="side">{{ badge(room.host.level) }}<b>{{ room.host.nickname }}</b><span class="num">{{ vh }} 票</span>{% if room.winner_id == room.host_id %}<span class="pill ok">勝</span>{% endif %}</div>
+      <div class="x">VS</div>
+      <div class="side">{% if room.challenger %}{{ badge(room.challenger.level) }}<b>{{ room.challenger.nickname }}</b><span class="num">{{ vc }} 票</span>{% if room.winner_id == room.challenger_id %}<span class="pill ok">勝</span>{% endif %}{% else %}<b>（無對手）</b>{% endif %}</div>
+    </div>
+    {% if room.status == 'result' and not room.winner_id %}<p class="muted" style="margin:0;text-align:center">平手</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>對嗆內容</h2>
+    {% for m in msgs %}
+    <div class="review-row {{ 'me' if m.sender_id == room.host_id }}">
+      <span class="who">#{{ m.seq }} {{ m.sender.nickname }}</span>
+      <div class="en">{{ m.filtered_text }}</div>
+    </div>
+    {% else %}<p class="muted">沒有對話。</p>{% endfor %}
+  </div>
+  <div class="row"><a class="btn" href="{{ url_for('multi.lobby') }}">回多人大廳</a><a class="btn ghost" href="{{ url_for('multi.history') }}">我的對戰紀錄</a></div>
+</div>
+{% endblock %}

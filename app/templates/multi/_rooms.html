@@ -1,0 +1,9 @@
+{% for r in rooms %}
+<div class="spread" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+  <div style="min-width:0"><b>{{ r.topic }}</b>
+    <div class="small muted">{{ r.host.name }}{% if r.challenger %} vs {{ r.challenger.name }}{% endif %} · 評審 {{ r.judges }} 人 · <span class="pill">{{ r.status_name }}</span></div></div>
+  {% if r.open_seat %}<form method="post" action="{{ url_for('multi.join', code=r.code) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small">接受挑戰</button></form>{% endif %}
+</div>
+{% else %}
+<p class="muted" style="margin:0">目前沒有房間，自己開一間吧！</p>
+{% endfor %}

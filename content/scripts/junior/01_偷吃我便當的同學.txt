@@ -1,0 +1,12 @@
+OPP: Who ate your lunch? Not me, of course. ; 誰吃了你的便當？當然不是我。;
+ME: Then why is there "rice" on your shirt? ; 那你衣服上為什麼有飯粒？;
+OPP: That is from yesterday. ; 那是昨天的。;
+ME: You are a terrible "liar". ; 你真是個爛騙子。;
+OPP: Prove it, detective. ; 證明啊，大偵探。;
+ME: My chicken leg is in your "lunchbox". ; 我的雞腿在你的便當盒裡。;
+OPP: Maybe it walked there by itself. ; 也許它自己走過去的。;
+ME: Chicken legs don't "walk" without the chicken. ; 沒有雞的雞腿可不會走路。;
+OPP: Okay, okay. I was just borrowing it. ; 好啦好啦，我只是借一下。;
+ME: You can't "borrow" food you already "ate". ; 你不能借已經吃掉的食物。;
+OPP: I'll buy you bubble tea tomorrow. ; 我明天請你喝珍奶。;
+ME: Make it "two" and we are even. ; 兩杯，我們就扯平。;

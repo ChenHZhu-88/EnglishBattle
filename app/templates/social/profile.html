@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, levelbar with context %}
+{% block title %}{{ user.nickname }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="card stack">
+    <div class="row">
+      <a href="{{ url_for('main.titles') }}" title="查看頭銜圖鑑">{{ badge(user.level, 'badge-img') }}</a>
+      <div style="flex:1;min-width:0"><h1 style="margin:0">{{ user.nickname }}</h1><div class="small muted">#{{ user.public_no }} · {{ title_for(user.level).name }}</div></div>
+      {% if user.id != current_user.id %}
+        {% if rel and rel.status == 'accepted' %}<span class="pill ok">好友</span>
+        {% elif rel %}<span class="pill">邀請中</span>
+        {% else %}<form method="post" action="{{ url_for('social.add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="public_no" value="{{ user.public_no }}"><button class="btn small">加好友</button></form>{% endif %}
+      {% endif %}
+    </div>
+    {{ levelbar(user) }}
+  </div>
+  <div class="grid-3">
+    <div class="card"><div class="small muted">多人對戰</div><div class="hero" style="padding:0"><span class="big" style="font-size:40px">{{ wins }}</span></div><div class="small muted num">勝 / {{ played }} 場</div></div>
+    <div class="card"><div class="small muted">當評審</div><div class="hero" style="padding:0"><span class="big" style="font-size:40px">{{ judged }}</span></div><div class="small muted">次</div></div>
+    <div class="card"><div class="small muted">單人破關</div>
+      <ul class="judge-list" style="margin-top:6px">{% for k, n in diffs %}<li><span style="width:3em">{{ n }}</span><b class="num">{{ clears[k] }}</b></li>{% endfor %}</ul></div>
+  </div>
+</div>
+{% endblock %}

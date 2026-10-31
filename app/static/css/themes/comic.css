@@ -1,0 +1,115 @@
+/* 主題 A：漫畫對嗆 — 網點、粗黑框、硬陰影、POW! 爆字 */
+:root{
+  color-scheme:light;
+  --font-display:"Bangers","Noto Sans TC",Impact,sans-serif;
+  --font-body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-heading:"Noto Sans TC",system-ui,sans-serif;
+  --bg:#fff6cf; --page-pattern:radial-gradient(#f2d36b 1.1px,transparent 1.2px); --page-pattern-size:10px 10px;
+  --surface:#ffffff; --surface-2:#fff6cf; --text:#111111; --muted:#5b5440; --border:#111111; --outline:#111111;
+  --primary:#ff3b2f; --on-primary:#ffffff; --accent2:#2f80ff; --on-accent2:#ffffff; --accent2-text:#1f63d6;
+  --danger:#e11d1d; --link:#1f63d6;
+  --radius:10px; --radius-sm:6px; --border-w:3px;
+  --shadow:5px 5px 0 #111; --btn-shadow:3px 3px 0 #111;
+  --input-bg:#fffdf3; --input-text:#111; --input-border:#111;
+  --nav-bg:#111111; --nav-text:#ffd42a; --nav-border:#111; --nav-active:#ffd42a; --nav-active-text:#111; --tab-active:#ffd42a;
+  --flash-err-bg:#ffd8d4; --flash-err-text:#8a0d07; --flash-ok-bg:#d6f5c8; --flash-ok-text:#1d5c0b;
+  --hell-bg:#111; --hell-text:#ffd42a; --hero-color:#ff3b2f;
+  /* 聊天室 */
+  --chat-bg:#fff6cf; --chat-pattern:radial-gradient(#f2c94c 1.2px,transparent 1.3px); --chat-pattern-size:9px 9px; --chat-side-border:3px solid #111;
+  --head-bg:#111; --head-text:#ffd42a;
+  --timer-bg:#ff3b2f; --timer-text:#fff; --timer-border:3px solid #ffd42a; --timer-ring:#ffd42a;
+  --aura-bg:#ffd42a; --aura-text:#111; --aura-border:3px solid #111; --aura-track:#fff; --aura-bar-border:2px solid #111; --aura-radius:0;
+  --aura-fill:repeating-linear-gradient(90deg,#ff3b2f 0 14px,#111 14px 16px);
+  --av-bg:#2f80ff; --av-text:#fff; --av-border:2px solid #111; --chat-name:#3a3524;
+  --opp-bg:#fff; --opp-text:#111; --opp-border:2.5px solid #111; --opp-shadow:3px 3px 0 #111; --bubble-radius-opp:16px 16px 16px 3px;
+  --me-bg:#ff3b2f; --me-text:#fff; --me-border:2.5px solid #111; --me-shadow:3px 3px 0 #111; --bubble-radius-me:16px 16px 3px 16px;
+  --miss-bg:#e7e2cf; --miss-text:#6b6550; --miss-border:2.5px dashed #6b6550;
+  --hl-bg:#ffd42a; --hl-text:#111;
+  --sys-bg:#111; --sys-text:#ffd42a;
+  --pop-color:#ffd42a; --pop-stroke:4px #111; --pop-shadow:4px 4px 0 #111; --pop-size:46px; --pop-bad:#ff3b2f;
+  --answer-bg:#fff; --answer-text:#111; --hint-bg:#111; --hint-text:#ffd42a; --hint-pad:3px 10px; --hint-strong:#fff;
+  --blank-bg:#fff6cf; --blank-text:#111; --blank-border:3px solid #111; --blank-radius:0;
+  --dm-color:#ffd42a; --dm-stroke:3px #111; --dm-shadow:2px 2px 0 #111;
+  --toast-bg:#111; --toast-text:#ffd42a; --overlay-bg:rgba(17,17,17,.75);
+}
+.logo{color:#ffd42a}
+.btn{text-transform:none}
+.card h2{font-weight:900}
+
+/* ============================================================
+   漫畫主題動畫：甩進來的對話框、POW 爆炸星、充能條紋、硬陰影按鈕
+   （加上 [data-skin] 前綴，才能蓋過 base.css 的預設動畫）
+   ============================================================ */
+[data-skin="comic"]{--fix-text:#ff3b2f;--hint-pad-big:10px 16px}
+
+/* 按鈕 / 卡片：滑過浮起、按下壓扁 */
+[data-skin="comic"] .btn{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s}
+[data-skin="comic"] .btn:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:5px 5px 0 #111;filter:none}
+[data-skin="comic"] .btn:active:not([disabled]){transform:translate(3px,3px);box-shadow:0 0 0 #111}
+[data-skin="comic"] a.card,[data-skin="comic"] .mode-card,[data-skin="comic"] .diff-card{transition:transform .15s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+[data-skin="comic"] a.card:hover,[data-skin="comic"] .mode-card:hover,[data-skin="comic"] .diff-card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 #111}
+[data-skin="comic"] .logo .mark{transition:transform .2s}
+[data-skin="comic"] .logo:hover .mark{animation:comic-wobble .5s}
+[data-skin="comic"] .hero .big{animation:comic-slam .6s cubic-bezier(.2,1.6,.4,1) both}
+
+/* 對話框：從兩側「甩」進來，帶點旋轉和回彈 */
+[data-skin="comic"] .msg{animation:comic-in-l .42s cubic-bezier(.2,1.5,.45,1) both;transform-origin:0 100%}
+[data-skin="comic"] .msg.me{animation-name:comic-in-r;transform-origin:100% 100%}
+[data-skin="comic"] .msg.me.hit .bubble{animation:comic-hit .5s .1s both}
+[data-skin="comic"] .msg.miss .bubble{animation:comic-miss .5s .1s both}
+[data-skin="comic"] .sys{animation:comic-drop .5s cubic-bezier(.2,1.6,.4,1) both}
+[data-skin="comic"] .typing .bubble i{width:9px;height:9px;opacity:1;background:#111;animation:comic-dot .9s infinite}
+
+/* POW! 爆字後面加一顆會轉的爆炸星 */
+[data-skin="comic"] .pop{animation:comic-pop 1.2s cubic-bezier(.2,1.4,.4,1) forwards}
+[data-skin="comic"] .pop::before{
+  content:"";position:absolute;inset:-26px -34px;z-index:-1;background:#ff3b2f;
+  clip-path:polygon(50% 0,61% 28%,92% 10%,75% 40%,100% 52%,72% 62%,86% 94%,57% 75%,44% 100%,38% 72%,8% 88%,26% 60%,0 44%,28% 36%,14% 8%,42% 26%);
+  animation:spin 2.4s linear infinite;
+}
+[data-skin="comic"] .pop.bad::before{background:#111}
+
+/* 殺氣值：條紋一直往前跑（充能感），數值變動會跳一下 */
+[data-skin="comic"] .aura .bar i{background-size:32px 100%;animation:comic-stripes .6s linear infinite}
+[data-skin="comic"] .aura.up .val{animation:bump .35s;color:#111}
+[data-skin="comic"] .aura.down .val{animation:bump .35s,comic-jitter .35s;color:#e11d1d}
+[data-skin="comic"] .aura.down .bar{animation:shake .35s}
+[data-skin="comic"] .aura .bar.low{animation:comic-jitter .3s infinite}
+
+/* 計時器：剩 2 秒時抖動放大 */
+[data-skin="comic"] .timer.danger{animation:comic-throb .5s infinite}
+
+/* 作答區 */
+[data-skin="comic"] .answer #promptBox.previewing .hint{animation:comic-slam .45s cubic-bezier(.2,1.6,.4,1)}
+[data-skin="comic"] .answer #promptBox.previewing .hint::after{background:#ffd42a;height:4px}
+[data-skin="comic"] .answer .sentence .blank{box-shadow:3px 3px 0 #111}
+[data-skin="comic"] .answer .sentence .blank:focus-within{outline:0;transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 5px 0 #ff3b2f}
+[data-skin="comic"] .answer .sentence .blank.filled{background:#ffd42a}
+[data-skin="comic"] .answer .send:not([disabled]){animation:comic-wobble 1.8s ease-in-out infinite}
+[data-skin="comic"] .answer .send:not([disabled]):hover{animation:none}
+
+/* 答錯：整個聊天室閃一下紅色網點 */
+[data-skin="comic"] .chat-app.shake::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(#e11d1d 1.6px,transparent 1.8px) 0 0/8px 8px;animation:comic-flash .45s forwards;
+}
+
+/* 勝負畫面 */
+[data-skin="comic"] .overlay .panel{animation:comic-slam .55s cubic-bezier(.2,1.6,.4,1) both}
+[data-skin="comic"] .overlay .headline{animation:comic-headline 1.2s .35s ease-in-out infinite;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #111}
+[data-skin="comic"] .win-burst circle{animation:comic-wobble 1s ease-in-out infinite;transform-origin:50% 50%}
+
+@keyframes comic-in-l{0%{opacity:0;transform:translateX(-40px) rotate(-8deg) scale(.5)}60%{opacity:1;transform:translateX(5px) rotate(2deg) scale(1.06)}100%{transform:none}}
+@keyframes comic-in-r{0%{opacity:0;transform:translateX(40px) rotate(8deg) scale(.5)}60%{opacity:1;transform:translateX(-5px) rotate(-2deg) scale(1.06)}100%{transform:none}}
+@keyframes comic-hit{0%{transform:none}30%{transform:scale(1.12) rotate(-3deg);box-shadow:6px 6px 0 #111}60%{transform:scale(.97) rotate(1deg)}100%{transform:none}}
+@keyframes comic-miss{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(7px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes comic-drop{0%{opacity:0;transform:translateY(-24px) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes comic-dot{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px) scale(1.15)}}
+@keyframes comic-pop{0%{opacity:0;transform:scale(.2) rotate(-25deg)}18%{opacity:1;transform:scale(1.3) rotate(-8deg)}32%{transform:scale(1) rotate(-6deg)}75%{opacity:1;transform:translateY(-20px) rotate(-6deg)}100%{opacity:0;transform:translateY(-60px) scale(.9) rotate(-6deg)}}
+@keyframes comic-stripes{to{background-position:32px 0}}
+@keyframes comic-jitter{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes comic-throb{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.12) rotate(-6deg)}75%{transform:scale(1.12) rotate(6deg)}}
+@keyframes comic-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+@keyframes comic-slam{0%{opacity:0;transform:scale(2.2) rotate(-10deg)}60%{opacity:1;transform:scale(.92) rotate(2deg)}100%{transform:none}}
+@keyframes comic-flash{0%{opacity:.55}100%{opacity:0}}
+@keyframes comic-headline{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.08)}}

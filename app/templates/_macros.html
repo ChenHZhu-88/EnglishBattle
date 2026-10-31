@@ -1,0 +1,11 @@
+{% macro badge(level, cls='') -%}
+{%- set t = title_for(level) -%}
+<img class="{{ cls }}" src="{{ url_for('static', filename='img/badges/' ~ t.badge ~ '.svg') }}" alt="{{ t.name }}徽章" title="{{ t.name }}" width="30" height="30">
+{%- endmacro %}
+{% macro levelbar(user) -%}
+{%- set p = level_progress(user.exp) -%}
+<div class="stack" style="gap:6px">
+  <div class="spread small"><a class="title-link" href="{{ url_for('main.titles') }}" title="查看所有頭銜"><b>Lv.{{ p.level }} {{ title_for(p.level).name }}</b> <span class="muted">頭銜圖鑑 ›</span></a><span class="muted num">{% if p.need %}{{ p.into }} / {{ p.need }} EXP{% else %}已達最高等級{% endif %}</span></div>
+  <div class="levelbar"><i style="width:{{ p.pct }}%"></i></div>
+</div>
+{%- endmacro %}

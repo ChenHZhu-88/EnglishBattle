@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}自選腳本{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>{{ diff.name }}・自選腳本</h1>
+  <p class="muted" style="margin:0">你已經全破這個難度，想再嗆誰一次？重玩可以拿到首破 20% 的 EXP。</p>
+  <form method="post" action="{{ url_for('single.start') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="difficulty" value="{{ diff.key }}">
+    <input type="hidden" name="script" value="__random__">
+    <button class="btn alt" type="submit">隨機一個</button>
+  </form>
+  <div class="grid-2">
+    {% for s in diff.scripts %}
+    <form method="post" action="{{ url_for('single.start') }}" class="card spread">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="difficulty" value="{{ diff.key }}">
+      <input type="hidden" name="script" value="{{ s.file }}">
+      <div><b>{{ s.title }}</b><div class="small muted">{{ s.lines }} 句 · {{ s.blanks }} 個空格</div></div>
+      <button class="btn small" type="submit">開嗆</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

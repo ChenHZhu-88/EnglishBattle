@@ -1,0 +1,10 @@
+OPP: That last piece of cake is for me. ; 最後一塊蛋糕是我的。;
+ME: No way. You ate "three" already. ; 才怪，你已經吃三塊了。;
+OPP: So what? I am hungry. ; 那又怎樣？我餓啊。;
+ME: You are not hungry. You are "greedy". ; 你不是餓，你是貪吃。;
+OPP: And you are a slow eater. ; 而且你吃東西超慢。;
+ME: Slow is better than "messy". ; 慢總比吃得亂七八糟好。;
+OPP: My face is not messy! ; 我的臉才不髒！;
+ME: You have cream on your "nose". ; 你鼻子上有奶油。;
+OPP: ... Okay, maybe a little. ; ……好啦，可能有一點點。;
+ME: Ha! The cake is "mine" now. ; 哈！蛋糕現在是我的了。;

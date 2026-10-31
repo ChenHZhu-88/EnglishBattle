@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}對嗆中：{{ opp_name }}{% endblock %}
+{% block body_class %}fullscreen{% endblock %}
+{% block shell %}
+<div class="chat-app" id="app">
+  <header class="chat-head">
+    <a class="back" href="{{ url_for('single.select') }}" aria-label="離開">‹</a>
+    <div class="who"><b>{{ opp_name }}</b><small>{{ diff_name }} · <span id="prog" class="num">準備中</span></small></div>
+    <div class="timer idle" id="timer" aria-label="剩餘秒數">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" id="ring"/></svg>
+      <span id="timerNum">–</span>
+    </div>
+  </header>
+  <div class="aura">
+    <span>殺氣值</span>
+    <div class="bar" id="auraBar"><i id="auraFill" style="width:{{ (aura * 100 / aura_max)|int }}%"></i></div>
+    <span class="val" id="auraVal">{{ aura }}</span>
+  </div>
+  <div class="chat-body" id="chat" aria-live="polite">
+    <div class="sys">對方加入了聊天室。準備開嗆！</div>
+  </div>
+  <form class="answer" id="answerForm" autocomplete="off">
+    <div class="wait" id="waitBox">對方輸入中…</div>
+    <div id="promptBox" hidden>
+      <div class="hint" id="hint"></div>
+      <div class="line">
+        <div class="sentence" id="sentence"></div>
+        <button class="btn send" id="sendBtn" type="submit">嗆回去!</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="winBox" hidden>
+  <div class="panel">
+    <div class="react">
+      {% set g = reaction_gif('win') %}
+      {% if g %}<img class="react-gif" src="{{ g }}" alt="勝利動圖">{% else %}{% include "_react_win.html" %}{% endif %}
+    </div>
+    <div class="headline">YOU WIN!</div>
+    <p style="margin:0">你把<b>{{ opp_name }}</b>嗆到說不出話了！</p>
+    <div class="expbox" id="winExp"></div>
+    <a class="small" id="winTitles" href="{{ url_for('main.titles') }}" hidden>查看頭銜圖鑑 ›</a>
+    <div class="btns">
+      <a class="btn" id="winReview" href="#">看復盤</a>
+      <form method="post" action="{{ url_for('single.start') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="difficulty" value="{{ run.difficulty }}"><button class="btn ghost block" type="submit">下一個腳本</button></form>
+    </div>
+  </div>
+</div>
+
+<div class="overlay lose" id="loseBox" hidden>
+  <div class="panel">
+    <div class="react">
+      {% set g = reaction_gif('lose') %}
+      {% if g %}<img class="react-gif" src="{{ g }}" alt="失敗動圖">{% else %}{% include "_react_lose.html" %}{% endif %}
+    </div>
+    <div class="headline">被嗆爆了…</div>
+    <p style="margin:0">殺氣值歸零，<b>{{ opp_name }}</b> 贏了這一局。哭完我們來復盤。</p>
+    <div class="btns"><a class="btn" id="loseReview" href="#">看復盤（<span id="loseCount">5</span>）</a></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+window.GAME = {
+  nextUrl: "{{ url_for('single.api_next', run_id=run.id) }}",
+  answerUrl: "{{ url_for('single.api_answer', run_id=run.id) }}",
+  reviewUrl: "{{ url_for('single.review', run_id=run.id) }}",
+  badgeUrl: "{{ url_for('static', filename='img/badges/__B__.svg') }}",
+  oppName: {{ opp_name|tojson }},
+  auraMax: {{ aura_max }}
+};
+</script>
+<script src="{{ url_for('static', filename='vendor/confetti.browser.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/single.js') }}"></script>
+{% endblock %}

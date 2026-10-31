@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}對戰紀錄{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>我的對戰紀錄</h1>
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr><th>主題</th><th>身分</th><th>狀態</th><th>結果</th><th></th></tr></thead>
+      <tbody>
+      {% for room, role in rows %}
+      <tr>
+        <td>{{ room.topic }}</td>
+        <td>{{ {'host':'房主','challenger':'挑戰者','judge':'評審'}[role] }}</td>
+        <td>{{ status_names.get(room.status, room.status) }}</td>
+        <td>{% if role != 'judge' and room.status == 'result' %}{% if room.winner_id == current_user.id %}<span class="pill ok">勝</span>{% elif room.winner_id %}<span class="pill err">敗</span>{% else %}<span class="pill">平手</span>{% endif %}{% endif %}</td>
+        <td><a href="{{ url_for('multi.room', code=room.code) if room.status in ('waiting_opponent','waiting_judges','battle','voting') else url_for('multi.result', code=room.code) }}">查看</a></td>
+      </tr>
+      {% else %}<tr><td colspan="5" class="muted">還沒有紀錄</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

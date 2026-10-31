@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}單人模式{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread"><h1 style="margin:0">選難度</h1><a class="btn ghost small" href="{{ url_for('single.progress') }}">破關紀錄</a></div>
+  <p class="muted" style="margin:0">系統會優先抽你還沒破過的腳本。每個空格 5 秒（超過 4 個字母的長單字，每多一個字母多 0.5 秒），越快答對殺氣值加越多；殺氣值歸零就輸了。</p>
+  <div class="grid-3">
+    {% for d in diffs %}
+    <form method="post" action="{{ url_for('single.start') }}" class="card diff-card {{ d.key }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="difficulty" value="{{ d.key }}">
+      <span class="dname">{{ d.name }}</span>
+      <span class="small muted num">已破 {{ d.done }} / {{ d.total }}{% if d.all %} · 全破！{% endif %}</span>
+      <div class="row">
+        <button class="btn {{ 'alt' if d.key == 'hell' }}" type="submit" {{ 'disabled' if not d.total }}>{{ '開嗆' if d.total else '尚無腳本' }}</button>
+        {% if d.all %}<a class="btn ghost small" href="{{ url_for('single.pick', difficulty=d.key) }}">自選腳本</a>{% endif %}
+      </div>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+# 髒話詞庫：一行一個，# 開頭為註解，存檔後自動生效（不用重啟）
+# 一般英文詞：整字比對（含 s/es/ed/ing/er 等變化），例如 ass 不會誤擋 assassin
+# 以 * 開頭：只要出現在字裡面就擋，例如 *fuck 會擋 fucking、motherfucker
+# 中文詞：去掉空白與符號後包含就擋
+*fuck
+*shit
+bitch
+bastard
+asshole
+ass
+dick
+cunt
+whore
+slut
+piss
+crap
+damn
+wtf
+stfu
+retard
+# 中文
+幹你娘
+幹你
+靠北
+靠杯
+機掰
+雞掰
+他媽的
+你媽的
+操你
+王八蛋

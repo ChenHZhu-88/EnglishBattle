@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import levelbar with context %}
+{% block title %}大廳{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="card stack" style="gap:10px">
+    <div class="spread"><h1 style="margin:0">嗨，{{ current_user.nickname }}</h1><span class="pill">編號 #{{ current_user.public_no }}</span></div>
+    {{ levelbar(current_user) }}
+  </div>
+  {% if current_room %}
+  <div class="flash ok">你還在房間 {{ current_room.code }}（{{ current_room.topic }}）。<a href="{{ url_for('multi.room', code=current_room.code) }}">回到房間</a></div>
+  {% endif %}
+  <div class="grid-2">
+    <a class="card mode-card" href="{{ url_for('single.select') }}">
+      <span class="title">SOLO</span>
+      <div><h2 style="margin:0">單人模式</h2><p class="muted small" style="margin:0">跟腳本對嗆，限時填空。國小、國中、高中、大學、地獄五種難度。</p></div>
+    </a>
+    <a class="card mode-card alt" href="{{ url_for('multi.lobby') }}">
+      <span class="title">VERSUS</span>
+      <div><h2 style="margin:0">多人模式</h2><p class="muted small" style="margin:0">真人英文對嗆各 10 句，3–9 位評審刷彈幕、投票。</p></div>
+    </a>
+  </div>
+  <div class="row">
+    <a class="btn ghost small" href="{{ url_for('main.titles') }}">頭銜圖鑑</a>
+    <a class="btn ghost small" href="{{ url_for('single.progress') }}">我的破關紀錄</a>
+    <a class="btn ghost small" href="{{ url_for('multi.history') }}">對戰紀錄</a>
+    <a class="btn ghost small" href="{{ url_for('social.friends') }}">好友 / 戰鬥邀請</a>
+    <a class="btn ghost small" href="{{ url_for('auth.logout') }}">登出</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge with context %}
+{% block title %}好友{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread"><h1 style="margin:0">好友</h1><span class="pill">我的編號 #{{ current_user.public_no }}</span></div>
+  <form class="card row" method="post" action="{{ url_for('social.add') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="public_no" id="public_no" inputmode="numeric" placeholder="輸入對方六位數編號" style="flex:1;min-width:180px" required>
+    <button class="btn" type="submit">加好友</button>
+  </form>
+  {% if incoming %}
+  <div class="card stack">
+    <h2 style="margin:0">好友邀請</h2>
+    {% for i in incoming %}
+    <div class="spread">
+      <div class="row">{{ badge(i.user.level) }}<b>{{ i.user.nickname }}</b><span class="small muted">#{{ i.user.public_no }}</span></div>
+      <div class="row">
+        <form method="post" action="{{ url_for('social.respond', fid=i.f.id, action='accept') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small">接受</button></form>
+        <form method="post" action="{{ url_for('social.respond', fid=i.f.id, action='decline') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">拒絕</button></form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="card stack">
+    <h2 style="margin:0">好友列表</h2>
+    <label class="field">邀請對戰的主題（留空 = 隨機）<input type="text" id="inviteTopic" maxlength="30" placeholder="例如：誰比較會賴床"></label>
+    {% for i in friends %}
+    <div class="spread" data-friend="{{ i.user.public_no }}" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+      <a class="row" style="text-decoration:none;color:inherit" href="{{ url_for('social.profile', public_no=i.user.public_no) }}">{{ badge(i.user.level) }}
+        <span><b>{{ i.user.nickname }}</b><br><span class="small muted"><span class="dot {{ 'on' if i.online }}"></span> <span class="st">{{ ('對戰中' if i.busy else '在線上') if i.online else '離線' }}</span> · Lv.{{ i.user.level }} {{ title_for(i.user.level).name }}</span></span></a>
+      <div class="row">
+        <button class="btn small invite-btn" type="button" data-no="{{ i.user.public_no }}" data-name="{{ i.user.nickname }}" {{ 'disabled' if not i.online or i.busy }}>發起戰鬥</button>
+        <form method="post" action="{{ url_for('social.respond', fid=i.f.id, action='remove') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost" title="刪除好友">刪除</button></form>
+      </div>
+    </div>
+    {% else %}<p class="muted" style="margin:0">還沒有好友。把你的編號 #{{ current_user.public_no }} 分享給朋友吧！</p>{% endfor %}
+  </div>
+  {% if outgoing %}
+  <div class="card stack">
+    <h2 style="margin:0">等待對方確認</h2>
+    {% for i in outgoing %}
+    <div class="spread"><span>{{ i.user.nickname }} <span class="small muted">#{{ i.user.public_no }}</span></span>
+      <form method="post" action="{{ url_for('social.respond', fid=i.f.id, action='cancel') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small ghost">取消</button></form></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  document.querySelectorAll('.invite-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const topic=document.getElementById('inviteTopic').value;
+    btn.disabled=true;
+    App.socket.emit('invite_friend',{friend_no:btn.dataset.no,topic},res=>{
+      if(res&&res.ok){App.toast(`已邀請 ${btn.dataset.name}，等待回覆…`);setTimeout(()=>btn.disabled=false,60000)}
+      else{App.toast((res&&res.error)||'邀請失敗');btn.disabled=false}
+    });
+  }));
+  setInterval(()=>fetch('{{ url_for("social.api_online") }}').then(r=>r.json()).then(map=>{
+    document.querySelectorAll('[data-friend]').forEach(row=>{
+      const s=map[row.dataset.friend]; if(!s) return;
+      row.querySelector('.dot').classList.toggle('on',s.online);
+      row.querySelector('.st').textContent=s.online?(s.busy?'對戰中':'在線上'):'離線';
+      const b=row.querySelector('.invite-btn'); if(b) b.disabled=!s.online||s.busy;
+    });
+  }).catch(()=>{}),8000);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}收驗證信{% endblock %}
+{% block content %}
+<div class="card stack" style="max-width:480px;margin:0 auto">
+  <h1>去收信吧！</h1>
+  <p>驗證信已寄到 <b>{{ email }}</b>，點信中的連結就能啟用帳號（24 小時內有效）。沒收到請看看垃圾郵件匣。</p>
+  {% if dev_link %}
+  <div class="flash ok"><div class="small">開發模式（尚未設定寄信伺服器）：直接點這裡驗證</div><a href="{{ dev_link }}">{{ dev_link }}</a></div>
+  {% endif %}
+  <a class="btn ghost" href="{{ url_for('auth.login') }}">回登入頁</a>
+</div>
+{% endblock %}

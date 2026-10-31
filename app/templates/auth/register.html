@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}註冊{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:0 auto">
+  <h1>註冊帳號</h1>
+  <p class="muted small">註冊後會寄驗證信到你的 Email，點連結啟用帳號。</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="field">Email<input type="email" name="email" id="email" required autocomplete="email" value="{{ form.email }}"></label>
+    <label class="field">暱稱（2–16 字）<input type="text" name="nickname" id="nickname" required minlength="2" maxlength="16" value="{{ form.nickname }}"></label>
+    <label class="field">密碼（至少 8 碼）<input type="password" name="password" id="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="field">再輸入一次密碼<input type="password" name="password2" id="password2" required minlength="8" autocomplete="new-password"></label>
+    <button class="btn block" type="submit">註冊</button>
+  </form>
+  <p class="small" style="margin-top:14px">已經有帳號？<a href="{{ url_for('auth.login') }}">登入</a></p>
+</div>
+{% endblock %}

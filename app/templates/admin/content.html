@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}內容檢查{% endblock %}
+{% block content %}
+<h1>內容檢查</h1>
+{% include "admin/_nav.html" %}
+<div class="card stack" style="margin-bottom:16px">
+  <p style="margin:0">所有 TXT 都放在 <code>{{ root }}</code>。存檔後會自動生效；如果沒有更新可以按「重新載入」。</p>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn small">重新載入</button></form>
+  <div class="row small"><span class="pill">髒話詞 {{ badwords }} 個</span><span class="pill">隨機主題 {{ topics|length }} 個</span><span class="pill">彈幕按鈕 {{ danmaku|length }} 個</span></div>
+</div>
+{% for key, name, items in scripts %}
+<div class="card stack" style="gap:8px">
+  <div class="spread"><h2 style="margin:0">{{ name }} <span class="small muted">scripts/{{ key }}/</span></h2><span class="pill">{{ items|length }} 個腳本</span></div>
+  {% for s in items %}
+  <div class="spread" style="border-bottom:1px solid var(--border);padding-bottom:6px">
+    <div><b>{{ s.file }}</b> <span class="small muted">{{ s.lines }} 句 · {{ s.blanks }} 空格</span>
+      {% if s.errors %}<ul class="small" style="margin:4px 0 0;color:var(--danger)">{% for no, msg in s.errors %}<li>{% if no %}第 {{ no }} 行：{% endif %}{{ msg }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <span class="pill {{ 'ok' if s.ok else 'err' }}">{{ '上架中' if s.ok else '格式錯誤，未上架' }}</span>
+  </div>
+  {% else %}<p class="muted small" style="margin:0">沒有腳本</p>{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant" data-skin="{{ skin }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="theme-color" content="{{ {'comic':'#111111','line':'#263248'}[skin] }}">
+<title>{% block title %}嗆爆英文{% endblock %} · Battle English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/themes/' ~ skin ~ '.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% from "_macros.html" import badge with context %}
+{% block shell %}
+<header class="topbar">
+  <a class="logo" href="{{ url_for('main.index') }}"><span class="mark">嗆</span>BATTLE ENGLISH</a>
+  {% if current_user.is_authenticated %}
+  {% set ep = request.endpoint or '' %}
+  <nav class="topnav">
+    <a href="{{ url_for('main.lobby') }}" class="{{ 'active' if ep=='main.lobby' }}">大廳</a>
+    <a href="{{ url_for('single.select') }}" class="{{ 'active' if ep.startswith('single.') }}">單人</a>
+    <a href="{{ url_for('multi.lobby') }}" class="{{ 'active' if ep.startswith('multi.') }}">多人</a>
+    <a href="{{ url_for('social.friends') }}" class="{{ 'active' if ep=='social.friends' }}">好友</a>
+    <a href="{{ url_for('main.settings') }}" class="{{ 'active' if ep=='main.settings' }}">設定</a>
+    {% if current_user.is_admin %}<a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if ep.startswith('admin.') }}">後台</a>{% endif %}
+  </nav>
+  <a class="userchip" href="{{ url_for('social.profile', public_no=current_user.public_no) }}">
+    {{ badge(current_user.level) }}
+    <span class="meta"><b>{{ current_user.nickname }}</b><small>Lv.{{ current_user.level }} {{ title_for(current_user.level).name }} · #{{ current_user.public_no }}</small></span>
+  </a>
+  {% else %}
+  <nav class="topnav"></nav>
+  <a class="btn small ghost" href="{{ url_for('auth.login') }}">登入</a>
+  {% endif %}
+</header>
+<main class="page">
+  {% include "_flashes.html" %}
+  {% block content %}{% endblock %}
+</main>
+{% if current_user.is_authenticated %}
+<nav class="tabbar" aria-label="主選單">
+  {% set ep = request.endpoint or '' %}
+  <a href="{{ url_for('main.lobby') }}" class="{{ 'active' if ep=='main.lobby' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>大廳</a>
+  <a href="{{ url_for('single.select') }}" class="{{ 'active' if ep.startswith('single.') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>單人</a>
+  <a href="{{ url_for('multi.lobby') }}" class="{{ 'active' if ep.startswith('multi.') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19L19 5M14 5h5v5M19 19L5 5M5 10V5h5"/></svg>多人</a>
+  <a href="{{ url_for('social.friends') }}" class="{{ 'active' if ep=='social.friends' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8 0 4.7 1.6 5.5 4.5"/></svg>好友</a>
+  <a href="{{ url_for('main.settings') }}" class="{{ 'active' if ep in ('main.settings',) or ep.startswith('admin.') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>設定</a>
+</nav>
+{% endif %}
+{% endblock %}
+<div class="toast-box" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="inviteModal" hidden>
+  <div class="card modal stack">
+    <h2>戰鬥邀請！</h2>
+    <p id="inviteText"></p>
+    <p class="small muted">剩 <b id="inviteLeft" class="num">60</b> 秒回覆。評審會從公開玩家中隨機加入。</p>
+    <div class="row"><button class="btn" id="inviteAccept" type="button">接受挑戰</button><button class="btn ghost" id="inviteDecline" type="button">婉拒</button></div>
+  </div>
+</div>
+{% if current_user.is_authenticated %}
+<script src="{{ url_for('static', filename='vendor/socket.io.min.js') }}"></script>
+<script>window.ME = {{ current_user.to_brief()|tojson }}; window.URLS = {room: "{{ url_for('multi.room', code='__CODE__') }}"};</script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

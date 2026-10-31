@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}多人大廳{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>多人對嗆</h1>
+  {% if current_room %}
+  <div class="flash ok">你還在房間 {{ current_room.code }}。<a href="{{ url_for('multi.room', code=current_room.code) }}">回到房間</a></div>
+  {% endif %}
+  <div class="grid-2">
+    <form class="card stack" method="post" action="{{ url_for('multi.create') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2 style="margin:0">開一間房</h2>
+      <label class="field">吵架主題（留空 = 隨機主題）<input type="text" name="topic" id="topic" maxlength="30" placeholder="例如：誰的鼻子比較大"></label>
+      <button class="btn" type="submit">建立房間</button>
+      <p class="small muted" style="margin:0">對手加入、評審滿 3 人後，房主就能按開始。</p>
+    </form>
+    <form class="card stack" method="post" action="{{ url_for('multi.judge') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2 style="margin:0">我要當評審</h2>
+      <p class="muted small" style="margin:0">系統隨機把你分到一間缺評審的房間。對戰時可以刷彈幕，最後投票決定誰贏，投票可得 EXP。</p>
+      <button class="btn alt" type="submit">隨機加入評審席</button>
+    </form>
+  </div>
+  <div class="card stack">
+    <div class="spread"><h2 style="margin:0">進行中的房間</h2><span class="small muted">每 5 秒自動更新</span></div>
+    <div id="roomList" class="stack" style="gap:10px">
+      {% include "multi/_rooms.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const box = document.getElementById('roomList');
+  const csrf = document.querySelector('meta[name=csrf-token]').content;
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function render(rooms){
+    if(!rooms.length){box.innerHTML='<p class="muted" style="margin:0">目前沒有房間，自己開一間吧！</p>';return}
+    box.innerHTML = rooms.map(r=>`
+      <div class="spread" style="border-bottom:1px solid var(--border);padding-bottom:10px">
+        <div style="min-width:0"><b>${esc(r.topic)}</b>
+          <div class="small muted">${esc(r.host?.name)}${r.challenger?' vs '+esc(r.challenger.name):''} · 評審 ${r.judges} 人 · <span class="pill">${esc(r.status_name)}</span></div></div>
+        ${r.open_seat?`<form method="post" action="/multi/join/${r.code}"><input type="hidden" name="csrf_token" value="${csrf}"><button class="btn small">接受挑戰</button></form>`:''}
+      </div>`).join('');
+  }
+  setInterval(()=>fetch('{{ url_for("multi.api_rooms") }}').then(r=>r.json()).then(render).catch(()=>{}),5000);
+})();
+</script>
+{% endblock %}

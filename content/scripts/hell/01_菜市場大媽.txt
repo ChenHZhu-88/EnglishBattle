@@ -1,0 +1,13 @@
+# 地獄：高階單字，一句多個空格（每格 5 秒）
+OPP: You can't even spell your own name. ; 你連自己的名字都不會拼。;
+ME: At least I'm not a walking "disaster". ; 至少我不是個行走的災難。;
+OPP: Is it? Look in the mirror, kid. ; 是嗎？照照鏡子吧，小鬼。;
+ME: Your "condescending" tone is "exhausting". ; 你那高高在上的語氣真令人疲憊。;
+OPP: Condescending? I'm just being realistic. ; 高高在上？我只是很實際。;
+ME: Being "obnoxious" isn't the same as being realistic. ; 惹人厭不等於實際。;
+OPP: You young people are too sensitive. ; 你們年輕人太敏感了。;
+ME: And your "generalizations" are "embarrassingly" lazy. ; 而你的以偏概全懶惰得令人尷尬。;
+OPP: Lazy? I've been up since four a.m.! ; 懶惰？我四點就起床了！;
+ME: Waking up early doesn't make your arguments any less "ridiculous". ; 早起並不會讓你的論點比較不荒謬。;
+OPP: Hmph. Fine, you win this round. ; 哼，好吧，這回合算你贏。;
+ME: I "appreciate" your "concession". ; 感謝你的讓步。;
