@@ -39,7 +39,7 @@ class Config:
     CONTENT_DIR = os.environ.get("CONTENT_DIR", os.path.join(BASE_DIR, "content"))
 
     # ---- 單人模式 ----
-    SECONDS_PER_BLANK = 6          # 每個空格基本 5 秒
+    SECONDS_PER_BLANK = 7          # 每個空格基本 5 秒
     LONG_WORD_LETTERS = 4          # 超過幾個字母算長單字
     SECONDS_PER_EXTRA_LETTER = 0.5 # 長單字每多一個字母多給幾秒（5 個字母 +0.5、6 個 +1…）
     TIME_GRACE = 1.0               # 網路延遲寬限秒數
@@ -50,7 +50,7 @@ class Config:
     AURA_SPEED_BONUS = 10          # 依剩餘時間比例加成，最多 +10
     AURA_WRONG = 20                # 答錯 / 逾時扣多少
     COMBO_THRESHOLD = 3            # 連續答對幾題開始有連擊加成
-    COMBO_BONUS = 5
+    COMBO_BONUS = 8
 
     # ---- 多人模式 ----
     MULTI_LINES_PER_SIDE = 10
@@ -68,10 +68,10 @@ class Config:
 
     # ---- EXP ----
     EXP_MULTI_WIN_BASE = 100
-    EXP_MULTI_WIN_PER_VOTE = 10
+    EXP_MULTI_WIN_PER_VOTE = 20
     EXP_MULTI_WIN_CAP = 150
     EXP_MULTI_LOSE = 20
-    EXP_MULTI_DRAW = 30
+    EXP_MULTI_DRAW = 50
     EXP_JUDGE_VOTE = 10
     EXP_SINGLE_FIRST = {"elementary": 50, "junior": 70, "senior": 90, "college": 120, "hell": 200}
     EXP_SINGLE_REPEAT_RATIO = 0.2
@@ -92,7 +92,7 @@ class Config:
     # 也可以直接把 win.gif / lose.gif 放進 app/static/img/reactions/，沒有就用內建動畫
     WIN_GIF_URL = os.environ.get("WIN_GIF_URL", "")
     # 關於頁資訊
-    APP_VERSION = "1.1.0"
+    APP_VERSION = "1.1.1"
     APP_UPDATED = "2026-11-01"
     APP_AUTHOR = "張家銘（Chris Zhang）"
     CONTACT_EMAIL = "chris@chriszhang.net"

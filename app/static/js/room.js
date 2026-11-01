@@ -3,7 +3,7 @@
   const R = window.ROOM, ME = window.ME, socket = App.socket, esc = App.esc;
   const $ = id => document.getElementById(id);
   const chat = $('chat'), panel = $('panel'), side = $('side');
-  const RING = 2 * Math.PI * 27;
+  const RING = 2 * Math.PI * 28;
   $('ring').style.strokeDasharray = RING;
 
   let S = null;               // 最新房間狀態
@@ -303,14 +303,18 @@
   }
   function stopTimer() {
     clearInterval(timerId); timerId = null;
-    $('timer').classList.add('idle'); $('timer').classList.remove('danger');
+    $('timer').classList.add('idle'); $('timer').classList.remove('danger', 'warn', 'low');
     $('timerNum').textContent = '–';
     $('ring').style.strokeDashoffset = 0;
   }
   function tick() {
     const left = Math.max(0, (deadline - performance.now()) / 1000);
     $('timerNum').textContent = Math.ceil(left);
-    $('ring').style.strokeDashoffset = RING * (1 - left / total);
+    const frac = total > 0 ? left / total : 0;
+    $('ring').style.strokeDashoffset = RING * (1 - frac);
+    // 綠 → 黃（剩一半）→ 紅（剩 25%）
+    $('timer').classList.toggle('warn', frac <= 0.5 && frac > 0.25);
+    $('timer').classList.toggle('low', frac <= 0.25);
     $('timer').classList.toggle('danger', left <= 10 && S && S.status === 'battle' && S.turn_user === ME.id);
   }
 

@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const chat = $('chat'), app = $('app');
   const esc = App.esc;
-  const RING = 2 * Math.PI * 27;
+  const RING = 2 * Math.PI * 28;
   const ring = $('ring');
   ring.style.strokeDasharray = RING;
   ring.style.strokeDashoffset = 0;
@@ -73,12 +73,16 @@
     clearInterval(timerId);
     timerId = null;
     $('timer').classList.add('idle');
-    $('timer').classList.remove('danger');
+    $('timer').classList.remove('danger', 'warn', 'low');
   }
   function tick() {
     const left = Math.max(0, (deadline - performance.now()) / 1000);
     $('timerNum').textContent = left >= 10 ? Math.ceil(left) : left.toFixed(1);
-    ring.style.strokeDashoffset = RING * (1 - left / total);
+    const frac = total > 0 ? left / total : 0;
+    ring.style.strokeDashoffset = RING * (1 - frac);
+    // 綠 → 黃（剩一半）→ 紅（剩 25%）
+    $('timer').classList.toggle('warn', frac <= 0.5 && frac > 0.25);
+    $('timer').classList.toggle('low', frac <= 0.25);
     $('timer').classList.toggle('danger', left <= 2);
     if (left <= 0) { stopTimer(); submit(true); }
   }

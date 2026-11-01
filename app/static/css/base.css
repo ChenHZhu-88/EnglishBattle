@@ -153,12 +153,19 @@ body.fullscreen{overflow:hidden}
 .chat-head .who b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-chat-name,var(--font-body))}
 .chat-head .who small{font-size:12px;opacity:.8}
 .timer{
-  flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;
   background:var(--timer-bg);color:var(--timer-text);border:var(--timer-border);box-shadow:var(--timer-glow,none);
   font-family:var(--font-display);font-size:20px;font-variant-numeric:tabular-nums;position:relative;
 }
-.timer svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg)}
-.timer circle{fill:none;stroke:var(--timer-ring);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+/* 倒數圈：60px 的 SVG 以計時器正中心為準置中，外圈正好貼著邊框外緣 */
+.timer{--t-color:var(--timer-ok,#22c55e)}
+.timer.warn{--t-color:var(--timer-warn,#facc15)}
+.timer.low{--t-color:var(--timer-low,#ef4444)}
+.timer svg{position:absolute;left:50%;top:50%;width:60px;height:60px;max-width:none;transform:translate(-50%,-50%) rotate(-90deg);overflow:visible;pointer-events:none}
+.timer circle{fill:none;stroke-width:4}
+.timer .track{stroke:var(--timer-track,rgba(255,255,255,.22))}
+.timer .ring{stroke:var(--t-color);stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s}
+.timer:not(.idle){border-color:var(--t-color);transition:border-color .3s}
 .timer.danger{animation:blink .5s steps(2) infinite}
 .timer.idle{opacity:.45}
 
