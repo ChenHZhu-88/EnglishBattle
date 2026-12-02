@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: The client is furious. Who approved this design? ; 客戶氣炸了，誰核准這個設計的？;
 ME: You did. Your "signature" is on the "approval" form. ; 你啊，核准單上有你的簽名。;
 OPP: I signed it, but I didn't approve it emotionally. ; 我是簽了，但我情感上沒有核准。;

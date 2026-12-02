@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: This restaurant is a disaster. The soup is a crime against humanity. ; 這間餐廳是場災難，這湯是反人類罪。;
 ME: Your "hyperbolic" reviews are "unbearable" to read. ; 你那誇大的評論讀起來令人無法忍受。;
 OPP: I have twelve thousand followers. I'm an expert. ; 我有一萬兩千個粉絲，我是專家。;

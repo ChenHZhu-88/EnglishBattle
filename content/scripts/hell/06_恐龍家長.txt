@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: Why did my son get a C? He's a genius. ; 我兒子為什麼拿 C？他是天才。;
 ME: He "submitted" a blank page with a "drawing" of a dragon. ; 他交了一張白紙，上面只畫了一隻龍。;
 OPP: That's called creativity. You're crushing his talent. ; 那叫做創意，你在扼殺他的才華。;

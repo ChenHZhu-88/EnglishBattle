@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: The moon landing was fake. Everyone knows that. ; 登月是假的，大家都知道。;
 ME: Your "evidence" is a "blurry" video from a random website. ; 你的證據是隨便一個網站上的模糊影片。;
 OPP: Then why is the flag waving? There's no wind on the moon! ; 那旗子為什麼在飄？月球上又沒有風！;

@@ -7,7 +7,7 @@
   <div class="row"><a class="btn" href="{{ url_for('auth.register') }}">免費註冊</a><a class="btn ghost" href="{{ url_for('auth.login') }}">登入</a></div>
 </section>
 <div class="grid-3" style="margin-top:24px">
-  <div class="card"><h3>國小到地獄 5 種難度</h3><p class="muted small">每格 5 秒，越快答對殺氣值越高。殺氣歸零就被嗆爆。</p></div>
+  <div class="card"><h3>國小到地獄 5 種難度</h3><p class="muted small">每格 {{ config.SECONDS_PER_BLANK }} 秒，越快答對殺氣值越高。殺氣歸零就被嗆爆。</p></div>
   <div class="card"><h3>真人對嗆 + 評審彈幕</h3><p class="muted small">雙方各 10 句，評審按「嗆爆了」「血流成河」，最後投票。</p></div>
   <div class="card"><h3>升到撒旦親爹</h3><p class="muted small">100 級、8 種頭銜徽章，從新手一路嗆到地獄魔王。</p></div>
 </div>
