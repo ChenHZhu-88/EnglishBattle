@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: Bro, want to be your own boss and earn passive income? ; 兄弟，想不想自己當老闆、賺被動收入？;
 ME: Your "entrepreneurial" journey sounds "suspiciously" like a pyramid. ; 你的創業之路聽起來可疑地像一座金字塔。;
 OPP: It's not a pyramid. It's a triangle of opportunity. ; 那不是金字塔，是機會三角形。;

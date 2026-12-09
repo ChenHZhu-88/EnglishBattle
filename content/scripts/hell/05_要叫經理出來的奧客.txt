@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: This coffee is too hot. I want to speak to your manager. ; 這咖啡太燙了，我要見你們經理。;
 ME: You "specifically" ordered it "extra" hot. ; 你特別點了特燙的。;
 OPP: Extra hot doesn't mean THIS hot. ; 特燙又不代表要這麼燙。;

@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: You can't even spell your own name. ; 你連自己的名字都不會拼。;
 ME: At least I'm not a walking "disaster". ; 至少我不是個行走的災難。;
 OPP: Is it? Look in the mirror, kid. ; 是嗎？照照鏡子吧，小鬼。;

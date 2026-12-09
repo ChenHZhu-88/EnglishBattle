@@ -125,7 +125,7 @@ def test_single_timeout(app):
         db.session.commit()
         line = run.state["lines"][run.state["pending"]["line"]]
     res = c.post(f"/api/single/{run_id}/answer", json={"answers": line["blanks"]}).get_json()
-    assert res["timeout"] and not res["correct"] and res["delta"] == -20
+    assert res["timeout"] and not res["correct"] and res["delta"] == -app.config["AURA_WRONG"]
 
 
 def test_friends(app):
@@ -193,9 +193,10 @@ def test_multiplayer_full_flow(app):
     st = manager.get(code)
     assert st.status == "result" and st.result["winner_id"] == ids["chal"]
     with app.app_context():
-        assert db.session.get(User, ids["chal"]).exp == 110
-        assert db.session.get(User, ids["host"]).exp == 20
-        assert db.session.get(User, ids["j1"]).exp == 10
+        cfg = app.config  # 勝方贏 1 票（2:1）
+        assert db.session.get(User, ids["chal"]).exp == min(cfg["EXP_MULTI_WIN_CAP"], cfg["EXP_MULTI_WIN_BASE"] + cfg["EXP_MULTI_WIN_PER_VOTE"] * 1)
+        assert db.session.get(User, ids["host"]).exp == cfg["EXP_MULTI_LOSE"]
+        assert db.session.get(User, ids["j1"]).exp == cfg["EXP_JUDGE_VOTE"]
         assert Room.query.filter_by(code=code).first().status == "result"
     assert clients["j1"].get(f"/multi/result/{code}").status_code == 200
     # 檢舉 + 服主封禁

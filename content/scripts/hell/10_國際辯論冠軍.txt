@@ -1,4 +1,4 @@
-# 地獄：最終魔王，一句多個空格（每格 5 秒）
+# 地獄：最終魔王，一句多個空格（每格 7 秒）
 OPP: Your argument has more holes than a fishing net. ; 你的論點漏洞比漁網還多。;
 ME: Your "metaphor" is as "predictable" as your opening. ; 你的比喻跟你的開場一樣好猜。;
 OPP: Predictable, perhaps. But undeniably effective. ; 也許好猜，但無可否認很有效。;

@@ -1,4 +1,4 @@
-# 地獄：高階單字，一句多個空格（每格 5 秒）
+# 地獄：高階單字，一句多個空格（每格 7 秒）
 OPP: Look at your cousin. Married at twenty-six. When is your turn? ; 看看你表姊，二十六歲就結婚了。什麼時候輪到你？;
 ME: My "priorities" are currently my "career" and my inner peace. ; 我目前的優先事項是事業和內心平靜。;
 OPP: A career won't keep you warm at night. ; 事業晚上又不能幫你取暖。;
